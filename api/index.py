@@ -4,7 +4,6 @@ import shutil
 import sqlite3
 from pathlib import Path
 from fastapi import FastAPI
-from starlette.routing import Mount
 
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if ROOT_DIR not in sys.path:
@@ -39,4 +38,12 @@ if os.environ.get("VERCEL"):
         return _orig_connect(database, *args, **kwargs)
     sqlite3.connect = _tmp_connect
 
-from server.main import app
+from server.main import app as fastapi_app
+
+async def app(scope, receive, send):
+    if scope["type"] == "http":
+        path = scope.get("path", "")
+        if not path.startswith("/api"):
+            scope = dict(scope)
+            scope["path"] = "/api" + (path if path.startswith("/") else "/" + path)
+    await fastapi_app(scope, receive, send)
