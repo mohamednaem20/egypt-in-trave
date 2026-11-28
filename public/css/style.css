@@ -1,4 +1,4 @@
-﻿:root {
+:root {
     --navy-950: #050e1b;
     --navy-900: #09182d;
     --navy-800: #102542;
@@ -78,3 +78,6 @@ body[dir="rtl"] {
     -webkit-box-orient: vertical;
     overflow: hidden;
 }
+
+/* hd-cinema-img */
+img[id^='card-img-'], #modal-main-img { filter: contrast(1.06) saturate(1.12); image-rendering: -webkit-optimize-contrast; }
