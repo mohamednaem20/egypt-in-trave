@@ -3,6 +3,7 @@ import sys
 import shutil
 import sqlite3
 from pathlib import Path
+from starlette.staticfiles import StaticFiles
 
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if ROOT_DIR not in sys.path:
@@ -22,6 +23,14 @@ if os.environ.get("VERCEL"):
         except OSError:
             pass
     Path.mkdir = _safe_mkdir
+
+    _orig_static_init = StaticFiles.__init__
+    def _safe_static_init(self, *args, **kwargs):
+        directory = kwargs.get("directory")
+        if directory and not os.path.isdir(directory):
+            kwargs["check_dir"] = False
+        return _orig_static_init(self, *args, **kwargs)
+    StaticFiles.__init__ = _safe_static_init
 
     _orig_connect = sqlite3.connect
     def _tmp_connect(database, *args, **kwargs):
