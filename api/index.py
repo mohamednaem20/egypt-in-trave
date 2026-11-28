@@ -4,7 +4,6 @@ import shutil
 import sqlite3
 from pathlib import Path
 from fastapi import FastAPI
-from fastapi.routing import APIRoute
 
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if ROOT_DIR not in sys.path:
@@ -39,18 +38,18 @@ if os.environ.get("VERCEL"):
         return _orig_connect(database, *args, **kwargs)
     sqlite3.connect = _tmp_connect
 
-from server.main import app
+from server.main import app as fastapi_app
 
-app.root_path = ""
-existing = list(app.routes)
-for r in existing:
-    if isinstance(r, APIRoute) and r.path.startswith("/api/"):
-        stripped = r.path[4:]
-        app.add_api_route(
-            stripped,
-            r.endpoint,
-            methods=list(r.methods),
-            response_model=r.response_model,
-            status_code=r.status_code,
-            dependencies=r.dependencies,
-        )
+async def app(scope, receive, send):
+    if scope["type"] == "http":
+        new_scope = dict(scope)
+        new_scope["root_path"] = ""
+        path = new_scope.get("path", "")
+        if path == "/api/index.py" or path.startswith("/api/index.py/"):
+            path = path[len("/api/index.py"):] or "/"
+        if not path.startswith("/api/"):
+            path = "/api" + (path if path.startswith("/") else "/" + path)
+        new_scope["path"] = path
+        await fastapi_app(new_scope, receive, send)
+        return
+    await fastapi_app(scope, receive, send)
