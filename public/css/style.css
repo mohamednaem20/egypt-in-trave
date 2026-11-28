@@ -1,0 +1,80 @@
+﻿:root {
+    --navy-950: #050e1b;
+    --navy-900: #09182d;
+    --navy-800: #102542;
+    --cyan-500: #00b4d8;
+    --cyan-600: #0096c7;
+    --cyan-700: #0077b6;
+    --gold-400: #facc15;
+    --gold-500: #d4af37;
+}
+
+body[dir="ltr"] {
+    font-family: "Plus Jakarta Sans", sans-serif;
+}
+
+body[dir="rtl"] {
+    font-family: "Cairo", sans-serif;
+}
+
+.brand-badge {
+    background: linear-gradient(135deg, var(--navy-950) 0%, var(--navy-900) 55%, var(--cyan-700) 100%);
+    box-shadow: 0 10px 24px -6px rgba(9, 24, 45, 0.35);
+}
+
+.gold-badge {
+    background: linear-gradient(135deg, #fde047 0%, #d4af37 100%);
+}
+
+.btn-primary-gradient {
+    background: linear-gradient(135deg, #22d3ee 0%, #00b4d8 100%);
+    box-shadow: 0 12px 26px -6px rgba(0, 180, 216, 0.4);
+}
+
+.btn-primary-gradient:hover {
+    background: linear-gradient(135deg, #67e8f9 0%, #22d3ee 100%);
+    transform: translateY(-1px);
+}
+
+.hero-shell {
+    background:
+        radial-gradient(circle at 80% 20%, rgba(0, 180, 216, 0.28), transparent 45%),
+        radial-gradient(circle at 15% 80%, rgba(212, 175, 55, 0.2), transparent 40%),
+        linear-gradient(135deg, #050e1b 0%, #09182d 55%, #0b2545 100%);
+}
+
+.hero-overlay {
+    background: linear-gradient(180deg, rgba(5, 14, 27, 0.68) 0%, rgba(9, 24, 45, 0.74) 55%, rgba(5, 14, 27, 0.94) 100%);
+}
+
+.glass-card {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.card-hover {
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.card-hover:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 22px 44px -14px rgba(9, 24, 45, 0.16);
+}
+
+.line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
