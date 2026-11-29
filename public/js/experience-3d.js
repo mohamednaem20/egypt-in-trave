@@ -1,248 +1,260 @@
 (function () {
-  function initHero3D() {
-    if (typeof THREE === "undefined") return;
+  const TRIP_PRICES = {
+    "orange-bay": { adult: 30, child: 15 },
+    "paradise-island": { adult: 40, child: 20 },
+    "super-safari": { adult: 30, child: 15 },
+    "quad-safari": { adult: 25, child: 12.5 },
+    "cairo-new-museum": { adult: 125, child: 62.5 },
+    "cairo-old-museum": { adult: 100, child: 50 },
+    "luxor": { adult: 90, child: 45 }
+  };
 
-    // تحديد قسم الهيرو الرئيسي في الصفحة تلقائياً
-    const heroCandidate =
+  function formatUSD(val) {
+    return Number.isInteger(val) ? `$${val}` : `$${val.toFixed(1)}`;
+  }
+
+  function injectEgyptianHeroScene() {
+    const hero =
       document.querySelector("header + section") ||
-      document.querySelector("section") ||
-      document.querySelector("header");
+      document.querySelector("section");
+    if (!hero || document.getElementById("egypt-scenic-layer")) return;
 
-    if (!heroCandidate || document.getElementById("egypt-3d-stage")) return;
+    hero.classList.add("egypt-hero-3d-host");
 
-    heroCandidate.classList.add("egypt-hero-3d-host");
+    const layer = document.createElement("div");
+    layer.id = "egypt-scenic-layer";
+    layer.innerHTML = `
+      <div id="egypt-sun-orb"></div>
+      <svg class="egypt-horizon-svg" viewBox="0 0 1440 320" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="pyramidGrad1" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.28"/>
+            <stop offset="100%" stop-color="#091526" stop-opacity="0.85"/>
+          </linearGradient>
+          <linearGradient id="pyramidGrad2" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.18"/>
+            <stop offset="100%" stop-color="#06101e" stop-opacity="0.92"/>
+          </linearGradient>
+          <linearGradient id="redSeaGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#0891b2" stop-opacity="0.32"/>
+            <stop offset="50%" stop-color="#06b6d4" stop-opacity="0.22"/>
+            <stop offset="100%" stop-color="#f59e0b" stop-opacity="0.24"/>
+          </linearGradient>
+        </defs>
+        <!-- أهرامات الجيزة في الخلفية -->
+        <g id="egypt-pyramids-group">
+          <polygon points="820,245 980,72 1140,245" fill="url(#pyramidGrad1)"/>
+          <polygon points="980,72 1035,245 1140,245" fill="rgba(5, 12, 24, 0.45)"/>
+          <polygon points="1055,248 1175,115 1295,248" fill="url(#pyramidGrad2)"/>
+          <polygon points="1175,115 1218,248 1295,248" fill="rgba(5, 12, 24, 0.5)"/>
+          <polygon points="710,250 795,155 880,250" fill="url(#pyramidGrad2)"/>
+        </g>
+        <!-- أمواج البحر الأحمر -->
+        <path class="egypt-sea-wave" fill="url(#redSeaGrad)" d="M0,235 C240,205 480,265 720,235 C960,205 1200,260 1440,230 L1440,320 L0,320 Z"/>
+        <path fill="rgba(6, 13, 26, 0.72)" d="M0,258 C320,282 640,232 960,258 C1180,275 1320,250 1440,256 L1440,320 L0,320 Z"/>
+      </svg>
+    `;
+    hero.insertBefore(layer, hero.firstChild);
 
-    const stage = document.createElement("div");
-    stage.id = "egypt-3d-stage";
-    const canvas = document.createElement("canvas");
-    canvas.id = "egypt-3d-canvas";
-    stage.appendChild(canvas);
-    heroCandidate.insertBefore(stage, heroCandidate.firstChild);
-
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(42, stage.clientWidth / Math.max(stage.clientHeight, 1), 0.1, 100);
-    camera.position.set(0, 0.1, 6.4);
-
-    const renderer = new THREE.WebGLRenderer({
-      canvas: canvas,
-      alpha: true,
-      antialias: true,
-      powerPreference: "high-performance"
-    });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-    renderer.setSize(stage.clientWidth, stage.clientHeight);
-
-    // المجموعة الرئيسية للمجسم ثلاثي الأبعاد
-    const worldGroup = new THREE.Group();
-    scene.add(worldGroup);
-
-    const isMobile = window.innerWidth < 768;
-    worldGroup.position.set(isMobile ? 0 : 1.45, isMobile ? 0.15 : -0.05, isMobile ? -0.9 : 0);
-
-    // 1) كرة نقطية مضيئة (3D Dotted Globe)
-    const radius = 2.05;
-    const dotCount = 2600;
-    const dotPositions = new Float32Array(dotCount * 3);
-    const dotColors = new Float32Array(dotCount * 3);
-    const goldColor = new THREE.Color(0xfbbf24);
-    const cyanColor = new THREE.Color(0x22d3ee);
-
-    for (let i = 0; i < dotCount; i++) {
-      const phi = Math.acos(1 - (2 * (i + 0.5)) / dotCount);
-      const theta = Math.PI * (1 + Math.sqrt(5)) * i;
-      const x = radius * Math.sin(phi) * Math.cos(theta);
-      const y = radius * Math.cos(phi);
-      const z = radius * Math.sin(phi) * Math.sin(theta);
-
-      dotPositions[i * 3] = x;
-      dotPositions[i * 3 + 1] = y;
-      dotPositions[i * 3 + 2] = z;
-
-      const mix = (Math.sin(theta * 2) + 1) * 0.5;
-      const c = goldColor.clone().lerp(cyanColor, mix * 0.55);
-      dotColors[i * 3] = c.r;
-      dotColors[i * 3 + 1] = c.g;
-      dotColors[i * 3 + 2] = c.b;
-    }
-
-    const globeGeo = new THREE.BufferGeometry();
-    globeGeo.setAttribute("position", new THREE.BufferAttribute(dotPositions, 3));
-    globeGeo.setAttribute("color", new THREE.BufferAttribute(dotColors, 3));
-
-    const globeMat = new THREE.PointsMaterial({
-      size: 0.028,
-      vertexColors: true,
-      transparent: true,
-      opacity: 0.85,
-      blending: THREE.AdditiveBlending,
-      depthWrite: false
-    });
-    const globePoints = new THREE.Points(globeGeo, globeMat);
-    worldGroup.add(globePoints);
-
-    // 2) هيكل هندسي داخلي خفيف (Geodesic Wireframe)
-    const wireGeo = new THREE.IcosahedronGeometry(1.98, 2);
-    const wireMat = new THREE.MeshBasicMaterial({
-      color: 0xd4af37,
-      wireframe: true,
-      transparent: true,
-      opacity: 0.11
-    });
-    const wireMesh = new THREE.Mesh(wireGeo, wireMat);
-    worldGroup.add(wireMesh);
-
-    // 3) حلقات مدارية ذهبية وتركوازية حول الكرة
-    const ring1Geo = new THREE.TorusGeometry(2.45, 0.009, 16, 140);
-    const ring1Mat = new THREE.MeshBasicMaterial({
-      color: 0xfbbf24,
-      transparent: true,
-      opacity: 0.38
-    });
-    const ring1 = new THREE.Mesh(ring1Geo, ring1Mat);
-    ring1.rotation.set(Math.PI * 0.36, Math.PI * 0.14, 0);
-    worldGroup.add(ring1);
-
-    const ring2Geo = new THREE.TorusGeometry(2.72, 0.006, 16, 140);
-    const ring2Mat = new THREE.MeshBasicMaterial({
-      color: 0x22d3ee,
-      transparent: true,
-      opacity: 0.26
-    });
-    const ring2 = new THREE.Mesh(ring2Geo, ring2Mat);
-    ring2.rotation.set(-Math.PI * 0.28, Math.PI * 0.22, 0);
-    worldGroup.add(ring2);
-
-    // 4) نقاط مضيئة ومسارات طيران/رحلات مقوسة بين القاهرة والأقصر والغردقة
-    function latLonToVec3(lat, lon, r) {
-      const phi = (90 - lat) * (Math.PI / 180);
-      const theta = (lon + 180) * (Math.PI / 180);
-      return new THREE.Vector3(
-        -r * Math.sin(phi) * Math.cos(theta),
-        r * Math.cos(phi),
-        r * Math.sin(phi) * Math.sin(theta)
-      );
-    }
-
-    const hubs = [
-      { name: "Cairo", pos: latLonToVec3(34, 22, radius + 0.03), color: 0xfbbf24 },
-      { name: "Hurghada", pos: latLonToVec3(18, 46, radius + 0.03), color: 0x22d3ee },
-      { name: "Luxor", pos: latLonToVec3(4, 28, radius + 0.03), color: 0xf59e0b }
-    ];
-
-    const beaconGroup = new THREE.Group();
-    worldGroup.add(beaconGroup);
-
-    hubs.forEach((h) => {
-      const dot = new THREE.Mesh(
-        new THREE.SphereGeometry(0.055, 16, 16),
-        new THREE.MeshBasicMaterial({ color: h.color })
-      );
-      dot.position.copy(h.pos);
-      beaconGroup.add(dot);
-
-      const halo = new THREE.Mesh(
-        new THREE.SphereGeometry(0.12, 16, 16),
-        new THREE.MeshBasicMaterial({ color: h.color, transparent: true, opacity: 0.32 })
-      );
-      halo.position.copy(h.pos);
-      beaconGroup.add(halo);
-    });
-
-    const routePairs = [
-      [hubs[0].pos, hubs[1].pos, 0xfbbf24],
-      [hubs[1].pos, hubs[2].pos, 0x22d3ee],
-      [hubs[2].pos, hubs[0].pos, 0xf59e0b]
-    ];
-
-    const travelers = [];
-    routePairs.forEach(([start, end, col], idx) => {
-      const mid = start.clone().add(end).multiplyScalar(0.5).normalize().multiplyScalar(radius + 0.65);
-      const curve = new THREE.QuadraticBezierCurve3(start, mid, end);
-      const pts = curve.getPoints(64);
-      const lineGeo = new THREE.BufferGeometry().setFromPoints(pts);
-      const lineMat = new THREE.LineBasicMaterial({ color: col, transparent: true, opacity: 0.65 });
-      beaconGroup.add(new THREE.Line(lineGeo, lineMat));
-
-      const pulse = new THREE.Mesh(
-        new THREE.SphereGeometry(0.042, 12, 12),
-        new THREE.MeshBasicMaterial({ color: 0xffffff })
-      );
-      beaconGroup.add(pulse);
-      travelers.push({ curve: curve, mesh: pulse, offset: idx * 0.33 });
-    });
-
-    // 5) جزيئات غبار ذهبي طايرة في الفراغ (Ambient Luxury Particles)
-    const dustCount = 380;
-    const dustPos = new Float32Array(dustCount * 3);
-    for (let i = 0; i < dustCount; i++) {
-      dustPos[i * 3] = (Math.random() - 0.5) * 14;
-      dustPos[i * 3 + 1] = (Math.random() - 0.5) * 8;
-      dustPos[i * 3 + 2] = (Math.random() - 0.5) * 8;
-    }
-    const dustGeo = new THREE.BufferGeometry();
-    dustGeo.setAttribute("position", new THREE.BufferAttribute(dustPos, 3));
-    const dustMat = new THREE.PointsMaterial({
-      size: 0.024,
-      color: 0xfde68a,
-      transparent: true,
-      opacity: 0.55,
-      blending: THREE.AdditiveBlending,
-      depthWrite: false
-    });
-    const dustField = new THREE.Points(dustGeo, dustMat);
-    scene.add(dustField);
-
-    // تفاعل ناعم مع حركة الماوس والـ Scroll
-    let mouseX = 0;
-    let mouseY = 0;
+    // حركة Parallax ناعمة للأهرامات والشمس مع الماوس والسكرول
+    const pyramids = document.getElementById("egypt-pyramids-group");
+    const sun = document.getElementById("egypt-sun-orb");
     window.addEventListener("mousemove", (e) => {
-      mouseX = (e.clientX / window.innerWidth - 0.5) * 2;
-      mouseY = (e.clientY / window.innerHeight - 0.5) * 2;
+      const nx = (e.clientX / window.innerWidth - 0.5);
+      const ny = (e.clientY / window.innerHeight - 0.5);
+      if (pyramids) pyramids.style.transform = `translate3d(${nx * -18}px, ${ny * -8}px, 0)`;
+      if (sun) sun.style.transform = `translate3d(${nx * 24}px, ${ny * 16}px, 0)`;
+    }, { passive: true });
+  }
+
+  function setupSmoothScrollAndProgress() {
+    const bar = document.createElement("div");
+    bar.id = "egypt-scroll-progress";
+    document.body.appendChild(bar);
+
+    window.addEventListener("scroll", () => {
+      const docH = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docH > 0 ? (window.scrollY / docH) * 100 : 0;
+      bar.style.width = `${Math.min(100, Math.max(0, pct))}%`;
     }, { passive: true });
 
-    // ضبط الأبعاد عند تغيير حجم الشاشة
-    const onResize = () => {
-      if (!stage.clientWidth || !stage.clientHeight) return;
-      camera.aspect = stage.clientWidth / stage.clientHeight;
-      camera.updateProjectionMatrix();
-      renderer.setSize(stage.clientWidth, stage.clientHeight);
-      const mobile = window.innerWidth < 768;
-      worldGroup.position.set(mobile ? 0 : 1.45, mobile ? 0.15 : -0.05, mobile ? -0.9 : 0);
-    };
-    window.addEventListener("resize", onResize);
-
-    requestAnimationFrame(() => canvas.classList.add("is-ready"));
-
-    const clock = new THREE.Clock();
-    function animate() {
-      requestAnimationFrame(animate);
-      const t = clock.getElapsedTime();
-
-      // دوران تلقائي سلس + استجابة ناعمة للماوس
-      const targetRotY = t * 0.18 + mouseX * 0.45;
-      const targetRotX = 0.22 + mouseY * 0.28 + window.scrollY * 0.0006;
-
-      worldGroup.rotation.y += (targetRotY - worldGroup.rotation.y) * 0.05;
-      worldGroup.rotation.x += (targetRotX - worldGroup.rotation.x) * 0.05;
-
-      ring1.rotation.z = t * 0.12;
-      ring2.rotation.z = -t * 0.09;
-      dustField.rotation.y = t * 0.03;
-      dustField.position.y = Math.sin(t * 0.4) * 0.12;
-
-      travelers.forEach((tr) => {
-        const progress = (t * 0.35 + tr.offset) % 1;
-        tr.mesh.position.copy(tr.curve.getPoint(progress));
+    if (typeof Lenis !== "undefined") {
+      const lenis = new Lenis({
+        duration: 1.15,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        smoothWheel: true
       });
-
-      renderer.render(scene, camera);
+      function raf(time) {
+        lenis.raf(time);
+        requestAnimationFrame(raf);
+      }
+      requestAnimationFrame(raf);
     }
-    animate();
+  }
+
+  function enhanceCardsWith3DTiltAndStagger() {
+    const cards = document.querySelectorAll("#tours-grid > div, [data-open-trip]");
+    const cardContainers = new Set();
+    cards.forEach((el) => {
+      const card = el.closest("#tours-grid > div") || el.parentElement;
+      if (card && !card.dataset.tiltBound) {
+        card.dataset.tiltBound = "1";
+        card.classList.add("trip-card-3d");
+        cardContainers.add(card);
+
+        card.addEventListener("mousemove", (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          const rx = ((y / rect.height) - 0.5) * -7;
+          const ry = ((x / rect.width) - 0.5) * 7;
+          card.style.setProperty("--mx", `${x}px`);
+          card.style.setProperty("--my", `${y}px`);
+          card.style.transform = `perspective(950px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-6px)`;
+        });
+
+        card.addEventListener("mouseleave", () => {
+          card.style.transform = "perspective(950px) rotateX(0deg) rotateY(0deg) translateY(0px)";
+        });
+      }
+    });
+
+    if (typeof gsap !== "undefined" && cardContainers.size > 0) {
+      gsap.fromTo(
+        Array.from(cardContainers),
+        { opacity: 0, y: 34, scale: 0.96 },
+        {
+          opacity: 1,
+          y: 0,
+          scale: 1,
+          duration: 0.65,
+          stagger: 0.08,
+          ease: "power3.out",
+          clearProps: "transform"
+        }
+      );
+    }
+  }
+
+  function updateLivePriceCalculator() {
+    const box = document.getElementById("live-price-box");
+    const adultsInput = document.getElementById("adults-count");
+    const childrenInput = document.getElementById("children-count");
+    if (!box || !adultsInput || !childrenInput || typeof selectedTripForModal === "undefined" || !selectedTripForModal) return;
+
+    const pricing = TRIP_PRICES[selectedTripForModal.id];
+    if (!pricing) {
+      box.classList.add("hidden");
+      return;
+    }
+    box.classList.remove("hidden");
+
+    const adults = Math.max(1, parseInt(adultsInput.value, 10) || 1);
+    const children = Math.max(0, parseInt(childrenInput.value, 10) || 0);
+    const total = adults * pricing.adult + children * pricing.child;
+
+    box.innerHTML = `
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-300">
+        <span><i class="fa-solid fa-user text-cyan-400 me-1"></i> Adults: <b>${adults}</b> × ${formatUSD(pricing.adult)}</span>
+        <span><i class="fa-solid fa-child text-amber-400 me-1"></i> Children (50%): <b>${children}</b> × ${formatUSD(pricing.child)}</span>
+      </div>
+      <div class="mt-2 pt-2 border-t border-white/10 flex items-center justify-between">
+        <span class="text-xs font-bold uppercase tracking-wider text-amber-300">Total Price</span>
+        <span class="text-xl font-black text-white">${formatUSD(total)}</span>
+      </div>
+    `;
+  }
+
+  function enhanceModalAnimationAndCalculator() {
+    const childrenInput = document.getElementById("children-count");
+    const adultsInput = document.getElementById("adults-count");
+    if (childrenInput && !document.getElementById("live-price-box")) {
+      const wrapper = childrenInput.closest("form") || childrenInput.parentElement.parentElement;
+      const submitBtn = wrapper.querySelector('button[type="submit"]');
+      const priceBox = document.createElement("div");
+      priceBox.id = "live-price-box";
+      priceBox.className = "rounded-2xl p-3.5 text-white my-3 transition-all";
+      if (submitBtn) {
+        submitBtn.parentElement.insertBefore(priceBox, submitBtn);
+      } else {
+        wrapper.appendChild(priceBox);
+      }
+      adultsInput.addEventListener("input", updateLivePriceCalculator);
+      childrenInput.addEventListener("input", updateLivePriceCalculator);
+    }
+
+    // تغليف openBookingModal و closeBookingModal بأنيميشن سينمائي خاص
+    if (typeof window.openBookingModal === "function" && !window.openBookingModal.__animated) {
+      const origOpen = window.openBookingModal;
+      window.openBookingModal = function (tripId) {
+        origOpen(tripId);
+        updateLivePriceCalculator();
+
+        const modal = document.getElementById("booking-modal");
+        const dialog = modal ? modal.firstElementChild : null;
+        if (typeof gsap !== "undefined" && modal && dialog) {
+          gsap.killTweensOf([modal, dialog]);
+          gsap.fromTo(modal, { opacity: 0 }, { opacity: 1, duration: 0.28, ease: "power2.out" });
+          gsap.fromTo(
+            dialog,
+            { opacity: 0, y: 42, scale: 0.92, rotateX: 5 },
+            { opacity: 1, y: 0, scale: 1, rotateX: 0, duration: 0.52, ease: "expo.out", clearProps: "transform" }
+          );
+          const innerItems = dialog.querySelectorAll("#modal-highlights > span, form > div, form > button");
+          if (innerItems.length) {
+            gsap.fromTo(
+              innerItems,
+              { opacity: 0, y: 14 },
+              { opacity: 1, y: 0, duration: 0.38, stagger: 0.04, delay: 0.12, ease: "power2.out" }
+            );
+          }
+        }
+      };
+      window.openBookingModal.__animated = true;
+    }
+
+    if (typeof window.closeBookingModal === "function" && !window.closeBookingModal.__animated) {
+      const origClose = window.closeBookingModal;
+      window.closeBookingModal = function () {
+        const modal = document.getElementById("booking-modal");
+        const dialog = modal ? modal.firstElementChild : null;
+        if (typeof gsap !== "undefined" && modal && dialog && !modal.classList.contains("hidden")) {
+          gsap.to(dialog, { opacity: 0, y: 24, scale: 0.95, duration: 0.24, ease: "power2.in" });
+          gsap.to(modal, {
+            opacity: 0,
+            duration: 0.24,
+            ease: "power2.in",
+            onComplete: () => {
+              modal.style.opacity = "";
+              dialog.style.opacity = "";
+              origClose();
+            }
+          });
+        } else {
+          origClose();
+        }
+      };
+      window.closeBookingModal.__animated = true;
+    }
+  }
+
+  function boot() {
+    injectEgyptianHeroScene();
+    setupSmoothScrollAndProgress();
+    enhanceModalAnimationAndCalculator();
+
+    // مراقبة ظهور الكروت أو تغيير الفلتر لتشغيل أنيميشن الترتيب تلقائياً
+    const grid = document.getElementById("tours-grid");
+    if (grid) {
+      enhanceCardsWith3DTiltAndStagger();
+      const obs = new MutationObserver(() => enhanceCardsWith3DTiltAndStagger());
+      obs.observe(grid, { childList: true });
+    }
   }
 
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", initHero3D);
+    document.addEventListener("DOMContentLoaded", boot);
   } else {
-    initHero3D();
+    boot();
   }
 })();

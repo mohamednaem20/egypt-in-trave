@@ -1,42 +1,128 @@
-/* === EGYPT IN-TRAVEL 3D & LUXURY LAYER === */
-#egypt-3d-stage {
+/* === EGYPT IN-TRAVEL AUTHENTIC EGYPTIAN LUXURY & INTERACTIVE MOTION === */
+html.lenis, html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+/* شريط تقدم السكرول الذهبي في أعلى الصفحة */
+#egypt-scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  background: linear-gradient(90deg, #06b6d4, #fbbf24, #f59e0b);
+  z-index: 9999;
+  box-shadow: 0 0 12px rgba(251, 191, 36, 0.75);
+  pointer-events: none;
+}
+
+/* خلفية الهيرو المصرية الواقعية (غروب الأهرامات + البحر الأحمر) */
+.egypt-hero-3d-host {
+  position: relative !important;
+  overflow: hidden !important;
+  background:
+    radial-gradient(circle at 75% 28%, rgba(251, 191, 36, 0.24) 0%, rgba(245, 158, 11, 0.08) 28%, transparent 55%),
+    radial-gradient(circle at 18% 82%, rgba(6, 182, 212, 0.25) 0%, transparent 52%),
+    linear-gradient(160deg, #060d1a 0%, #0b1b32 48%, #072235 100%) !important;
+}
+
+.egypt-hero-3d-host > *:not(#egypt-scenic-layer) {
+  position: relative;
+  z-index: 3;
+}
+
+#egypt-scenic-layer {
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 0;
+  z-index: 1;
   pointer-events: none;
   overflow: hidden;
 }
 
-#egypt-3d-canvas {
-  width: 100% !important;
-  height: 100% !important;
-  display: block;
-  opacity: 0;
-  transition: opacity 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+/* هالة شمس الغروب الذهبية فوق الأهرامات */
+#egypt-sun-orb {
+  position: absolute;
+  right: 12%;
+  top: 14%;
+  width: 340px;
+  height: 340px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(253, 224, 71, 0.34) 0%, rgba(245, 158, 11, 0.14) 42%, transparent 72%);
+  filter: blur(12px);
+  will-change: transform;
 }
 
-#egypt-3d-canvas.is-ready {
+/* طبقات الأهرامات والبحر الأحمر في أسفل الهيرو */
+.egypt-horizon-svg {
+  position: absolute;
+  bottom: -2px;
+  left: -3%;
+  width: 106%;
+  height: auto;
+  min-height: 220px;
+  max-height: 360px;
+  will-change: transform;
+}
+
+@keyframes seaWaveDrift {
+  0%, 100% { transform: translateX(0px); }
+  50% { transform: translateX(-18px); }
+}
+
+.egypt-sea-wave {
+  animation: seaWaveDrift 9s ease-in-out infinite;
+}
+
+/* تأثيرات الكروت 3D Tilt + لمعة ذهبية عند مرور الماوس */
+.trip-card-3d {
+  transform-style: preserve-3d;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease !important;
+  will-change: transform;
+  position: relative;
+}
+
+.trip-card-3d::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(251, 191, 36, 0.16),
+    rgba(6, 182, 212, 0.08) 40%,
+    transparent 75%
+  );
+  z-index: 4;
+}
+
+.trip-card-3d:hover::after {
   opacity: 1;
 }
 
-.egypt-hero-3d-host {
-  position: relative !important;
-  overflow: hidden !important;
-  background: radial-gradient(circle at 78% 35%, rgba(212, 175, 55, 0.14), transparent 45%),
-              radial-gradient(circle at 18% 75%, rgba(6, 182, 212, 0.16), transparent 50%),
-              linear-gradient(135deg, #050a14 0%, #0a1426 52%, #07101f 100%) !important;
+.trip-card-3d:hover {
+  box-shadow: 0 26px 55px -16px rgba(6, 182, 212, 0.25), 0 12px 28px -10px rgba(245, 158, 11, 0.22) !important;
+  border-color: rgba(245, 158, 11, 0.45) !important;
 }
 
-.egypt-hero-3d-host > *:not(#egypt-3d-stage) {
-  position: relative;
-  z-index: 2;
+/* أنيميشن خاص لنافذة الحجز Modal */
+#booking-modal {
+  perspective: 1200px;
 }
 
-/* لمعة زجاجية فاخرة لكارت التواصل في الهيرو */
-.egypt-hero-3d-host [class*="backdrop-blur"],
-.egypt-hero-3d-host .hero-card {
-  border-color: rgba(251, 191, 36, 0.24) !important;
-  box-shadow: 0 24px 60px -15px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+#booking-modal > div {
+  transform-origin: center bottom;
+  will-change: transform, opacity;
+}
+
+/* صندوق حاسبة السعر الفورية */
+#live-price-box {
+  background: linear-gradient(135deg, #091526 0%, #0f253e 100%);
+  border: 1px solid rgba(251, 191, 36, 0.35);
+  box-shadow: 0 12px 30px -10px rgba(6, 182, 212, 0.25);
 }

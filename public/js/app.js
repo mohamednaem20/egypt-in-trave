@@ -753,6 +753,8 @@ async function submitBooking(e) {
     message += `Name: ${name}\n`;
     message += `Date: ${date}\n`;
     message += `Guests: ${adults} Adults, ${children} Children\n`;
+    const totalEl = document.querySelector('#live-price-box span.text-xl');
+    if (totalEl && totalEl.textContent) message += `Total Price: ${totalEl.textContent}\n`;
     message += `Hotel: ${hotel || "-"}\n`;
 
     window.open(`https://wa.me/${waDigits}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
