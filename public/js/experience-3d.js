@@ -238,7 +238,19 @@
     }
   }
 
+    function syncVisibleFiltersAndCounts() {
+    if (typeof tripsData === "undefined" || !Array.isArray(tripsData) || tripsData.length === 0) return;
+    const activeCats = new Set(tripsData.map(t => t.category));
+    document.querySelectorAll("[data-filter], .filter-btn").forEach(btn => {
+      const cat = btn.getAttribute("data-filter") || btn.dataset.category;
+      if (cat && cat !== "all" && !activeCats.has(cat)) {
+        btn.style.display = "none";
+      }
+    });
+  }
+
   function boot() {
+    setInterval(syncVisibleFiltersAndCounts, 600);
     injectEgyptianHeroScene();
     setupSmoothScrollAndProgress();
     enhanceModalAnimationAndCalculator();

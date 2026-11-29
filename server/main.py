@@ -67,12 +67,12 @@ SEED_TRIPS = [
             "zh": "红海岛屿 — 橙湾 ($30)",
         },
         "desc": {
-            "en": "Full-day Red Sea Islands excursion (9 am - 4:30 pm). Sail to crystal-clear turquoise waters, enjoy white sandy beaches, two snorkeling stops among vibrant coral reefs, open buffet lunch & soft drinks on board. Adult: $30 | Child (50%): $15.",
-            "ar": "رحلة بحرية متكاملة لجزر البحر الأحمر (9 ص - 4:30 م). استمتع بالمياه الفيروزية الصافية والشواطئ الرملية البيضاء، وقفتين سنوركلينج وسط الشعاب المرجانية، وبوفيه غداء ومشروبات على المركب. سعر الفرد: 30$ | الطفل بنص فرد: 15$.",
+            "en": "Full-day Red Sea Islands excursion (9 am - 4:30 pm). Crystal-clear turquoise waters, white sandy beaches, two snorkeling stops among vibrant coral reefs, open buffet lunch & soft drinks on board. Adult: $30 | Child (50%): $15.",
+            "ar": "رحلة بحرية متكاملة لجزر البحر الأحمر (9 ص - 4:30 م). مياه فيروزية صافية وشواطئ رملية بيضاء، وقفتين سنوركلينج وسط الشعاب المرجانية، وبوفيه غداء ومشروبات على المركب. سعر الفرد: 30$ | الطفل بنص فرد: 15$.",
             "ru": "Морская прогулка на острова Красного моря (9:00 - 16:30). Бирюзовая вода, белый пляж, две остановки для снорклинга, обед «шведский стол» и напитки. Взрослый: 30$ | Ребенок (50%): 15$.",
             "de": "Ganztägiger Ausflug zu den Inseln des Roten Meeres (9:00 - 16:30). Türkisfarbenes Wasser, weißer Sandstrand, zwei Schnorchelstopps, Mittagsbuffet & Getränke. Erwachsene: 30$ | Kind (50%): 15$.",
             "fr": "Excursion d'une journée aux îles de la mer Rouge (9h - 16h30). Eau turquoise, plage de sable blanc, deux arrêts snorkeling, déjeuner buffet et boissons. Adulte : 30$ | Enfant (50%) : 15$.",
-            "zh": "红海岛屿全日游（9:00 - 16:30）。畅游清澈碧海、白沙滩、两次浮潜及船上自助午餐与饮品。成人：$30 | 儿童半价：$15。",
+            "zh": "红海岛屿全日游（9:00 - 16:30）。清澈碧海、白沙滩、两次浮潜及船上自助午餐与饮品。成人：$30 | 儿童半价：$15。",
         },
     },
     {
