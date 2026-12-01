@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://egypt-in-travel-eg.vercel.app/sitemap.xml
