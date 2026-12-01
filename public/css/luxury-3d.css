@@ -1,4 +1,22 @@
-/* === EGYPT IN-TRAVEL AUTHENTIC EGYPTIAN LUXURY & INTERACTIVE MOTION === */
+/* === EGYPT IN-TRAVEL — UNIFIED 3D CREATIVE STUDIO DESIGN SYSTEM === */
+:root {
+  --navy-950: #050e1b;
+  --navy-900: #08182e;
+  --navy-800: #0b2545;
+  --deep-water: #062b3f;
+  --cyan-glow: #00b4d8;
+  --gold-primary: #d4af37;
+  --gold-bright: #facc15;
+  --sand-accent: #e8d5b5;
+  --glass-bg: rgba(8, 22, 42, 0.68);
+  --glass-bg-strong: rgba(5, 14, 27, 0.88);
+  --glass-card: rgba(10, 26, 48, 0.74);
+  --glass-border: rgba(212, 175, 55, 0.24);
+  --glass-border-cyan: rgba(0, 180, 216, 0.28);
+  --glass-highlight: rgba(255, 255, 255, 0.09);
+  --cat-accent: var(--cyan-glow);
+}
+
 html.lenis, html.lenis body {
   height: auto;
 }
@@ -6,84 +24,340 @@ html.lenis, html.lenis body {
   scroll-behavior: auto !important;
 }
 
-/* شريط تقدم السكرول الذهبي في أعلى الصفحة */
+body {
+  background-color: var(--navy-950) !important;
+  color: #f8fafc !important;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, .display-heading {
+  letter-spacing: -0.02em;
+}
+[dir="rtl"] h1, [dir="rtl"] h2, [dir="rtl"] h3 {
+  letter-spacing: 0;
+}
+
+.tabular-nums,
+.live-phone-link,
+#live-price-box {
+  font-variant-numeric: tabular-nums;
+}
+
+/* شريط تقدم السكرول الذهبي-الفيروزي */
 #egypt-scroll-progress {
   position: fixed;
   top: 0;
-  left: 0;
+  inset-inline-start: 0;
   height: 3px;
   width: 0%;
-  background: linear-gradient(90deg, #06b6d4, #fbbf24, #f59e0b);
+  background: linear-gradient(90deg, var(--gold-primary), var(--gold-bright), var(--cyan-glow));
   z-index: 9999;
-  box-shadow: 0 0 12px rgba(251, 191, 36, 0.75);
+  box-shadow: 0 0 14px rgba(250, 204, 21, 0.75);
   pointer-events: none;
 }
 
-/* خلفية الهيرو المصرية الواقعية (غروب الأهرامات + البحر الأحمر) */
+/* طبقة الحبيبات السينمائية (Film Grain 3.5%) + الإضاءة المحيطية */
+#egypt-film-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 9990;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+#egypt-ambient-blobs {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+#egypt-ambient-blobs .blob-gold {
+  position: absolute;
+  top: -12%;
+  inset-inline-end: -8%;
+  width: 580px;
+  height: 580px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(212, 175, 55, 0.17) 0%, rgba(250, 204, 21, 0.05) 45%, transparent 72%);
+  filter: blur(55px);
+}
+
+#egypt-ambient-blobs .blob-cyan {
+  position: absolute;
+  bottom: -14%;
+  inset-inline-start: -10%;
+  width: 620px;
+  height: 620px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(0, 180, 216, 0.17) 0%, rgba(6, 43, 63, 0.09) 48%, transparent 74%);
+  filter: blur(60px);
+}
+
+/* === HEADER: TRANSLUCENT NAVY GLASS BAR === */
+header {
+  background: rgba(5, 14, 27, 0.74) !important;
+  backdrop-filter: blur(22px) saturate(150%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(150%) !important;
+  border-bottom: 1px solid transparent !important;
+  transition: padding 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.35s ease, box-shadow 0.35s ease !important;
+}
+
+header::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  inset-inline: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, var(--gold-primary) 30%, var(--cyan-glow) 70%, transparent 100%);
+  opacity: 0.75;
+  pointer-events: none;
+}
+
+header.is-scrolled {
+  background: rgba(5, 14, 27, 0.92) !important;
+  box-shadow: 0 18px 45px -15px rgba(0, 0, 0, 0.75) !important;
+}
+
+header.is-scrolled > div {
+  padding-top: 0.55rem !important;
+  padding-bottom: 0.55rem !important;
+}
+
+header, header a, header span, header select, header button {
+  color: #f8fafc;
+}
+
+header .text-slate-900, header .text-slate-800, header .text-slate-700 {
+  color: #f8fafc !important;
+}
+
+header .text-slate-500, header .text-slate-400 {
+  color: var(--sand-accent) !important;
+}
+
+header .bg-slate-50, header .bg-white, header select {
+  background: rgba(11, 37, 69, 0.65) !important;
+  border-color: var(--glass-border) !important;
+  color: #f8fafc !important;
+}
+
+/* === HERO: FULL-BLEED 3D STAGE & LAYERED DEPTH === */
+.hero-shell,
 .egypt-hero-3d-host {
   position: relative !important;
   overflow: hidden !important;
   background:
-    radial-gradient(circle at 75% 28%, rgba(251, 191, 36, 0.24) 0%, rgba(245, 158, 11, 0.08) 28%, transparent 55%),
-    radial-gradient(circle at 18% 82%, rgba(6, 182, 212, 0.25) 0%, transparent 52%),
-    linear-gradient(160deg, #060d1a 0%, #0b1b32 48%, #072235 100%) !important;
+    radial-gradient(circle at 80% 24%, rgba(212, 175, 55, 0.22) 0%, rgba(250, 204, 21, 0.06) 32%, transparent 58%),
+    radial-gradient(circle at 16% 84%, rgba(0, 180, 216, 0.22) 0%, rgba(6, 43, 63, 0.14) 44%, transparent 66%),
+    linear-gradient(155deg, var(--navy-950) 0%, var(--navy-800) 52%, var(--deep-water) 100%) !important;
 }
 
-.egypt-hero-3d-host > *:not(#egypt-scenic-layer) {
+.egypt-hero-3d-host > *:not(#egypt-scenic-layer):not(#egypt-webgl-wrap):not(.hero-overlay) {
   position: relative;
-  z-index: 3;
+  z-index: 4;
+}
+
+#egypt-webgl-wrap {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+#egypt-hero-webgl {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+  opacity: 0;
+  transition: opacity 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#egypt-hero-webgl.is-ready {
+  opacity: 1;
 }
 
 #egypt-scenic-layer {
   position: absolute;
   inset: 0;
-  z-index: 1;
+  z-index: 2;
   pointer-events: none;
   overflow: hidden;
+  transition: opacity 0.8s ease;
 }
 
-/* هالة شمس الغروب الذهبية فوق الأهرامات */
 #egypt-sun-orb {
   position: absolute;
-  right: 12%;
-  top: 14%;
-  width: 340px;
-  height: 340px;
+  inset-inline-end: 10%;
+  top: 12%;
+  width: 360px;
+  height: 360px;
   border-radius: 9999px;
-  background: radial-gradient(circle, rgba(253, 224, 71, 0.34) 0%, rgba(245, 158, 11, 0.14) 42%, transparent 72%);
-  filter: blur(12px);
+  background: radial-gradient(circle, rgba(250, 204, 21, 0.3) 0%, rgba(212, 175, 55, 0.12) 44%, transparent 72%);
+  filter: blur(14px);
   will-change: transform;
 }
 
-/* طبقات الأهرامات والبحر الأحمر في أسفل الهيرو */
 .egypt-horizon-svg {
   position: absolute;
   bottom: -2px;
-  left: -3%;
+  inset-inline-start: -3%;
   width: 106%;
   height: auto;
-  min-height: 220px;
-  max-height: 360px;
+  min-height: 210px;
+  max-height: 350px;
   will-change: transform;
 }
 
-@keyframes seaWaveDrift {
-  0%, 100% { transform: translateX(0px); }
-  50% { transform: translateX(-18px); }
+.hero-concierge-glass,
+.egypt-hero-3d-host [class*="backdrop-blur"] {
+  background: var(--glass-bg) !important;
+  backdrop-filter: blur(24px) saturate(145%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(145%) !important;
+  border: 1px solid var(--glass-border) !important;
+  box-shadow:
+    0 28px 65px -16px rgba(0, 0, 0, 0.72),
+    inset 0 1px 0 var(--glass-highlight) !important;
+  transform-style: preserve-3d;
+  will-change: transform;
 }
 
-.egypt-sea-wave {
-  animation: seaWaveDrift 9s ease-in-out infinite;
+.magnetic-btn {
+  position: relative;
+  transition: box-shadow 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
+  will-change: transform;
+}
+.magnetic-btn:hover {
+  box-shadow: 0 0 26px rgba(212, 175, 55, 0.38);
+  border-color: rgba(250, 204, 21, 0.65) !important;
+}
+.magnetic-btn i {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.magnetic-btn:hover i {
+  transform: translateX(4px);
+}
+[dir="rtl"] .magnetic-btn:hover i {
+  transform: translateX(-4px);
 }
 
-/* تأثيرات الكروت 3D Tilt + لمعة ذهبية عند مرور الماوس */
+/* الخط الذهبي الفاصل بين الهيرو والكتالوج */
+#egypt-brand-divider {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, var(--gold-primary) 25%, var(--gold-bright) 50%, var(--cyan-glow) 75%, transparent 100%);
+  transform-origin: center center;
+  box-shadow: 0 0 18px rgba(212, 175, 55, 0.55);
+}
+
+/* === CATALOG & STICKY GLASS FILTER BAR (SINGLE COHESIVE DESIGN) === */
+#trips-section {
+  position: relative;
+  z-index: 2;
+  background: transparent !important;
+}
+
+#trips-section h2 {
+  color: #f8fafc !important;
+}
+
+#trips-section p {
+  color: #cbd5e1 !important;
+}
+
+.catalog-filter-glass {
+  background: var(--glass-bg) !important;
+  backdrop-filter: blur(22px) saturate(140%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(140%) !important;
+  border: 1px solid var(--glass-border) !important;
+  border-radius: 1.25rem;
+  padding: 1.15rem 1.25rem;
+  box-shadow: 0 20px 50px -15px rgba(0, 0, 0, 0.6), inset 0 1px 0 var(--glass-highlight);
+  transition: padding 0.3s ease, background-color 0.3s ease;
+}
+
+#search-input {
+  background: rgba(5, 14, 27, 0.72) !important;
+  border: 1px solid rgba(212, 175, 55, 0.25) !important;
+  color: #f8fafc !important;
+}
+#search-input::placeholder {
+  color: #94a3b8 !important;
+}
+#search-input:focus {
+  border-color: var(--gold-bright) !important;
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.18) !important;
+}
+
+.cat-btn {
+  background: rgba(11, 37, 69, 0.55) !important;
+  color: #e2e8f0 !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  transition: all 0.28s ease !important;
+}
+.cat-btn:hover {
+  border-color: rgba(212, 175, 55, 0.45) !important;
+  color: #fff !important;
+}
+.cat-btn.active {
+  background: linear-gradient(135deg, var(--gold-primary) 0%, var(--gold-bright) 100%) !important;
+  color: var(--navy-950) !important;
+  border-color: transparent !important;
+  font-weight: 800 !important;
+  box-shadow: 0 8px 24px -6px rgba(212, 175, 55, 0.55) !important;
+}
+
+/* === UNIFIED 3-LAYER PERSPECTIVE TRIP CARDS (SAME DESIGN FOR ALL 7 TRIPS) === */
+#trips-grid {
+  perspective: 1400px;
+}
+
 .trip-card-3d {
+  --cat-accent: var(--cyan-glow);
+  background: var(--glass-card) !important;
+  backdrop-filter: blur(20px) saturate(140%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(140%) !important;
+  border: 1px solid var(--glass-border) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 22px 50px -18px rgba(0, 0, 0, 0.75), inset 0 1px 0 var(--glass-highlight) !important;
   transform-style: preserve-3d;
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease !important;
   will-change: transform;
   position: relative;
+  overflow: hidden;
 }
 
+/* لمسة لونية خفيفة فقط من نفس الباليتة حسب data-cat (بدون تغيير تصميم الكارت) */
+.trip-card-3d[data-cat="history"] {
+  --cat-accent: var(--gold-bright);
+}
+.trip-card-3d[data-cat="safari"] {
+  --cat-accent: var(--sand-accent);
+}
+.trip-card-3d[data-cat="sea"],
+.trip-card-3d[data-cat="diving"],
+.trip-card-3d[data-cat="family"] {
+  --cat-accent: var(--cyan-glow);
+}
+
+/* خط علوي رفيع بلمسة الفئة */
+.trip-card-3d::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  inset-inline: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--cat-accent), transparent);
+  opacity: 0.85;
+  z-index: 6;
+  pointer-events: none;
+}
+
+/* الطبقة 3: لمعة ذهبية-فيروزية تتبع الماوس */
 .trip-card-3d::after {
   content: "";
   position: absolute;
@@ -93,12 +367,12 @@ html.lenis, html.lenis body {
   opacity: 0;
   transition: opacity 0.35s ease;
   background: radial-gradient(
-    420px circle at var(--mx, 50%) var(--my, 50%),
-    rgba(251, 191, 36, 0.16),
-    rgba(6, 182, 212, 0.08) 40%,
-    transparent 75%
+    440px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(250, 204, 21, 0.18),
+    rgba(0, 180, 216, 0.08) 42%,
+    transparent 76%
   );
-  z-index: 4;
+  z-index: 5;
 }
 
 .trip-card-3d:hover::after {
@@ -106,24 +380,252 @@ html.lenis, html.lenis body {
 }
 
 .trip-card-3d:hover {
-  box-shadow: 0 26px 55px -16px rgba(6, 182, 212, 0.25), 0 12px 28px -10px rgba(245, 158, 11, 0.22) !important;
-  border-color: rgba(245, 158, 11, 0.45) !important;
+  border-color: rgba(250, 204, 21, 0.55) !important;
+  box-shadow:
+    0 30px 65px -16px rgba(0, 0, 0, 0.85),
+    0 0 28px -4px rgba(212, 175, 55, 0.28) !important;
 }
 
-/* أنيميشن خاص لنافذة الحجز Modal */
+/* الطبقة 1: الصورة بحواف نضيفة وتكبير 1.06 عند الهوفر */
+.trip-card-3d > div:first-child,
+.trip-card-3d img[id^="card-img-"] {
+  border-radius: 0 !important;
+}
+
+.trip-card-3d img[id^="card-img-"] {
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+.trip-card-3d:hover img[id^="card-img-"] {
+  transform: scale(1.06) !important;
+}
+
+/* الطبقة 2: لوحة المعلومات الزجاجية ترتفع 12px عند الهوفر */
+.trip-card-3d > div:last-child {
+  background: linear-gradient(180deg, rgba(8, 22, 42, 0.85) 0%, rgba(5, 14, 27, 0.96) 100%) !important;
+  backdrop-filter: blur(18px);
+  border-top: 1px solid rgba(212, 175, 55, 0.18);
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  position: relative;
+  z-index: 3;
+}
+
+.trip-card-3d:hover > div:last-child {
+  transform: translateY(-12px);
+}
+
+.trip-card-3d h3 {
+  color: #f8fafc !important;
+}
+
+.trip-card-3d p {
+  color: #cbd5e1 !important;
+}
+
+/* كبسولات السعر والمميزات الذهبية الزجاجية */
+.trip-card-3d span.rounded-lg,
+.trip-card-3d span.rounded-xl,
+.trip-card-3d span.rounded-full {
+  background: rgba(5, 14, 27, 0.74) !important;
+  border: 1px solid rgba(212, 175, 55, 0.32) !important;
+  color: var(--gold-bright) !important;
+}
+
+/* زر التفاصيل والحجز الذهبي المتدرج */
+.trip-card-3d .open-trip-trigger {
+  background: linear-gradient(135deg, var(--gold-primary) 0%, var(--gold-bright) 100%) !important;
+  color: var(--navy-950) !important;
+  font-weight: 800 !important;
+  border-radius: 9999px !important;
+  border: none !important;
+  box-shadow: 0 10px 26px -6px rgba(212, 175, 55, 0.55) !important;
+  transition: transform 0.25s ease, box-shadow 0.25s ease !important;
+}
+
+.trip-card-3d .open-trip-trigger:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 32px -4px rgba(250, 204, 21, 0.7) !important;
+}
+
+/* حالة البحث الفارغة الزجاجية */
+#empty-state {
+  background: var(--glass-bg) !important;
+  backdrop-filter: blur(22px) !important;
+  border: 1px solid var(--glass-border) !important;
+  color: #f8fafc !important;
+}
+#reset-filters-btn {
+  background: linear-gradient(135deg, var(--gold-primary), var(--gold-bright)) !important;
+  color: var(--navy-950) !important;
+  font-weight: 800 !important;
+}
+
+/* === BOOKING MODAL (COHESIVE SMOKED GLASS & GOLD FOR ALL TRIPS) === */
 #booking-modal {
-  perspective: 1200px;
+  perspective: 1300px;
+  background: radial-gradient(circle at 50% 25%, rgba(212, 175, 55, 0.16), rgba(5, 14, 27, 0.86) 65%) !important;
+  backdrop-filter: blur(18px) !important;
 }
 
 #booking-modal > div {
+  background: linear-gradient(165deg, #091a32 0%, #050e1b 100%) !important;
+  border: 1px solid rgba(212, 175, 55, 0.34) !important;
+  color: #f8fafc !important;
+  box-shadow: 0 32px 80px -15px rgba(0, 0, 0, 0.85), 0 0 40px -10px rgba(212, 175, 55, 0.25) !important;
   transform-origin: center bottom;
   will-change: transform, opacity;
 }
 
-/* صندوق حاسبة السعر الفورية */
-#live-price-box {
-  background: linear-gradient(135deg, #091526 0%, #0f253e 100%);
-  border: 1px solid rgba(251, 191, 36, 0.35);
-  box-shadow: 0 12px 30px -10px rgba(6, 182, 212, 0.25);
+#booking-modal h3, #booking-modal label {
+  color: #f8fafc !important;
 }
-.egypt-hero-3d-host > .hero-overlay { position: absolute !important; }
+#booking-modal p {
+  color: #cbd5e1 !important;
+}
+#booking-modal input, #booking-modal select {
+  background: rgba(5, 14, 27, 0.8) !important;
+  border: 1px solid rgba(212, 175, 55, 0.28) !important;
+  color: #f8fafc !important;
+}
+#modal-highlights span {
+  background: rgba(11, 37, 69, 0.75) !important;
+  border-color: rgba(212, 175, 55, 0.3) !important;
+  color: var(--gold-bright) !important;
+}
+
+#live-price-box {
+  background: linear-gradient(135deg, rgba(11, 37, 69, 0.88) 0%, rgba(6, 43, 63, 0.92) 100%);
+  border: 1px solid rgba(250, 204, 21, 0.4);
+  box-shadow: 0 14px 32px -10px rgba(0, 180, 216, 0.28), inset 0 1px 0 var(--glass-highlight);
+}
+
+#booking-form button[type="submit"] {
+  background: linear-gradient(135deg, var(--gold-primary) 0%, var(--gold-bright) 100%) !important;
+  color: var(--navy-950) !important;
+  font-weight: 800 !important;
+  box-shadow: 0 12px 30px -6px rgba(212, 175, 55, 0.55) !important;
+}
+
+/* === FOOTER === */
+footer {
+  position: relative;
+  z-index: 2;
+  background: linear-gradient(160deg, #040a14 0%, var(--navy-900) 50%, #051324 100%) !important;
+  border-top: 1px solid rgba(212, 175, 55, 0.28) !important;
+  color: #e2e8f0 !important;
+}
+
+footer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  inset-inline: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-primary), var(--cyan-glow), transparent);
+}
+
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 2px solid var(--gold-bright) !important;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.2s !important;
+  }
+  #egypt-ambient-blobs {
+    display: none !important;
+  }
+}
+/* === MOVING GOLD EGYPT SHIMMER & ZERO-CURVE PHOTOS === */
+@keyframes egyptGoldShimmer {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.egypt-gold-shimmer {
+  display: inline-block;
+  background: linear-gradient(
+    110deg,
+    #b8860b 0%,
+    #d4af37 22%,
+    #fff4b8 46%,
+    #facc15 56%,
+    #d4af37 78%,
+    #b8860b 100%
+  );
+  background-size: 240% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: #facc15 !important;
+  filter: drop-shadow(0 0 10px rgba(250, 204, 21, 0.38));
+  animation: egyptGoldShimmer 3s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .egypt-gold-shimmer {
+    animation: none !important;
+    background-position: 50% 50%;
+  }
+}
+
+/* إزالة الكيرف من الكروت والصور بالكامل */
+.trip-card-3d,
+.trip-card-3d > div,
+.trip-card-3d > div:first-child,
+.trip-card-3d > div:last-child,
+.trip-card-3d img[id^="card-img-"],
+.trip-card-3d [class*="rounded-t-"],
+.trip-card-3d [class*="rounded-2xl"],
+.trip-card-3d [class*="rounded-3xl"],
+.trip-card-3d [class*="rounded-xl"],
+#modal-main-img,
+#modal-main-img-wrap {
+  border-radius: 0 !important;
+}
+
+/* === FULL RECTANGULAR PHOTO & CLEAN TITLE OVERRIDE === */
+.trip-card-3d {
+  border-radius: 6px !important;
+  clip-path: none !important;
+  -webkit-clip-path: none !important;
+}
+
+/* إلغاء أي شكل بيضاوي أو clip-path أو كيرف عن الصورة وكل حاوياتها */
+.trip-card-3d > div:first-child,
+.trip-card-3d > div:first-child *,
+.trip-card-3d img[id^="card-img-"],
+#modal-main-img,
+#modal-main-img-wrap {
+  border-radius: 0 !important;
+  clip-path: none !important;
+  -webkit-clip-path: none !important;
+  mask-image: none !important;
+  -webkit-mask-image: none !important;
+}
+
+/* الحفاظ على أزرار الأسهم ونقاط الصور دائرية صغيرة كما هي */
+.trip-card-3d .card-slide-btn,
+.trip-card-3d .card-dot-btn {
+  border-radius: 9999px !important;
+}
+
+/* صورة الرحلة بعرض وارتفاع الكارت بالكامل بدون قص أطراف */
+.trip-card-3d img[id^="card-img-"] {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  display: block !important;
+}
+
+/* عنوان الرحلة مستطيل ونضيف بدون خلفية صفرا */
+.trip-card-3d h3 {
+  background: transparent !important;
+  background-image: none !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  color: #f8fafc !important;
+}
