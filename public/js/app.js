@@ -352,7 +352,7 @@ const i18n = {
 let tripsData = [];
 let currentLang = localStorage.getItem("egypt_in_lang") || "en";
 let currentCategory = "all";
-let ownerPhone = "+20 100 000 0000";
+let ownerPhone = "+201132676651";
 let adminToken = sessionStorage.getItem("egypt_in_admin_token") || "";
 let selectedTripForModal = null;
 let modalImgIdx = 0;
@@ -381,7 +381,7 @@ function cleanPhoneForWa(phoneStr) {
     if (digits.startsWith("01") && digits.length === 11) {
         digits = "2" + digits;
     }
-    return digits || "201000000000";
+    return digits || "201132676651";
 }
 
 function applyOwnerPhoneToDOM() {

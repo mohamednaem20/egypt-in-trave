@@ -253,7 +253,7 @@ def init_db():
         )
     """)
 
-    cur.execute("INSERT OR IGNORE INTO settings (key, value) VALUES (?, ?)", ("owner_phone", "+20 100 000 0000"))
+    cur.execute("INSERT OR IGNORE INTO settings (key, value) VALUES (?, ?)", ("owner_phone", "+201132676651"))
 
     cur.execute("SELECT COUNT(*) FROM trips")
     if cur.fetchone()[0] == 0:
@@ -325,7 +325,7 @@ def get_config():
     conn = get_db()
     row = conn.execute("SELECT value FROM settings WHERE key = 'owner_phone'").fetchone()
     conn.close()
-    return {"owner_phone": row["value"] if row else "+20 100 000 0000"}
+    return {"owner_phone": row["value"] if row else "+201132676651"}
 
 
 @app.put("/api/config")
