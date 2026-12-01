@@ -620,3 +620,46 @@
     boot();
   }
 })();
+/* === DYNAMIC TRIPS COUNT SYNC === */
+(function () {
+  const DYNAMIC_I18N_KEYS = ["catAll", "catalogTitle", "exploreBtn"];
+
+  function syncDynamicTripsCount() {
+    const count = (typeof tripsData !== "undefined" && Array.isArray(tripsData) && tripsData.length > 0)
+      ? tripsData.length
+      : 7;
+
+    document.querySelectorAll(".live-trips-count").forEach((el) => {
+      el.textContent = String(count);
+    });
+
+    DYNAMIC_I18N_KEYS.forEach((key) => {
+      document.querySelectorAll(`[data-i18n="${key}"]`).forEach((el) => {
+        if (el.textContent) {
+          el.textContent = el.textContent.replace(/(?<!\d)\d+(?!\d)/, String(count));
+        }
+      });
+    });
+  }
+
+  window.syncDynamicTripsCount = syncDynamicTripsCount;
+
+  function initCountSync() {
+    syncDynamicTripsCount();
+    const grid = document.getElementById("trips-grid");
+    if (grid) {
+      const obs = new MutationObserver(() => syncDynamicTripsCount());
+      obs.observe(grid, { childList: true });
+    }
+    const langSel = document.getElementById("language-selector");
+    if (langSel) {
+      langSel.addEventListener("change", () => setTimeout(syncDynamicTripsCount, 30));
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initCountSync);
+  } else {
+    initCountSync();
+  }
+})();
