@@ -873,7 +873,7 @@ async function uploadAdminPhotos(e) {
         const trip = tripsData.find(t => t.id === tripId);
         if (trip) trip.images = data.images;
         if (tripId === "private-boat" && data.images[0]) {
-            document.getElementById("hero-backdrop-img").src = data.images[0];
+            const _hb = document.getElementById("hero-backdrop-img"); if (_hb && data.images && data.images[0]) _hb.src = data.images[0];
         }
         renderAdminTripPhotos();
         renderTrips();
