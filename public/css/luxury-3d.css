@@ -629,3 +629,244 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   border-radius: 0 !important;
   color: #f8fafc !important;
 }
+
+/* === FINAL DARK GLASS POLISH, MODAL CONTRAST, CREATOR CARD & MOBILE 390PX === */
+
+/* 1. تحويل كل الخلفيات البيضاء والفاتحة (bg-white / bg-slate-50 / bg-slate-100) لزجاج كحلي داكن بحدود ذهبية */
+body header .bg-white,
+body header .bg-slate-50,
+body header .bg-slate-100,
+body header .bg-slate-200,
+body header select,
+body #language-selector,
+body .hero-shell .bg-white,
+body .hero-shell .bg-slate-50,
+body .hero-shell .bg-slate-100,
+body .egypt-hero-3d-host .bg-white,
+body .egypt-hero-3d-host .bg-slate-50,
+body .egypt-hero-3d-host .bg-slate-100,
+body .egypt-hero-3d-host a[href^="tel:"],
+body #trips-section .bg-white,
+body #trips-section .bg-slate-50,
+body #trips-section .bg-slate-100,
+body #trips-section .bg-slate-200,
+body .trip-card-3d .bg-white,
+body .trip-card-3d .bg-slate-50,
+body .trip-card-3d .bg-slate-100,
+body .trip-card-3d a[href^="tel:"],
+body .trip-card-3d .live-phone-href,
+body .cat-btn,
+body #reset-filters-btn,
+body .dark-glass-pill {
+  background: rgba(8, 22, 42, 0.78) !important;
+  background-image: linear-gradient(135deg, rgba(11, 37, 69, 0.84), rgba(5, 14, 27, 0.9)) !important;
+  backdrop-filter: blur(20px) saturate(145%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(145%) !important;
+  border: 1px solid rgba(212, 175, 55, 0.3) !important;
+  color: #f8fafc !important;
+  box-shadow: 0 10px 28px -10px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+}
+
+body header .bg-white *,
+body header .bg-slate-100 *,
+body .hero-shell a[href^="tel:"] *,
+body .trip-card-3d a[href^="tel:"] *,
+body .trip-card-3d .live-phone-href * {
+  color: #f8fafc !important;
+}
+
+body header .bg-white:hover,
+body .hero-shell a[href^="tel:"]:hover,
+body .trip-card-3d a[href^="tel:"]:hover,
+body .cat-btn:hover {
+  border-color: rgba(250, 204, 21, 0.65) !important;
+  box-shadow: 0 12px 30px -8px rgba(212, 175, 55, 0.3) !important;
+}
+
+/* الحفاظ على زرار الفلتر النشط وزر الحجز بالذهبي الفخم بنص كحلي واضح */
+body .cat-btn.active {
+  background: linear-gradient(135deg, #d4af37 0%, #facc15 100%) !important;
+  color: #050e1b !important;
+  border-color: transparent !important;
+  font-weight: 800 !important;
+}
+
+body #reset-filters-btn {
+  background: linear-gradient(135deg, #d4af37 0%, #facc15 100%) !important;
+  color: #050e1b !important;
+  font-weight: 800 !important;
+}
+
+/* تنسيق options داخل قائمة اللغة على كل المتصفحات */
+body header select option,
+body #language-selector option,
+body #booking-modal select option {
+  background-color: #08182e !important;
+  color: #f8fafc !important;
+}
+
+/* 2. وضوح النصوص 100% داخل نافذة الحجز (#booking-modal) */
+body #booking-modal {
+  background: radial-gradient(circle at 50% 20%, rgba(212, 175, 55, 0.16), rgba(3, 9, 18, 0.88) 68%) !important;
+  backdrop-filter: blur(18px) !important;
+}
+
+body #booking-modal > div,
+body #booking-modal .bg-white,
+body #booking-modal .bg-slate-50,
+body #booking-modal .bg-slate-100 {
+  background: linear-gradient(165deg, #0a1d38 0%, #050e1b 100%) !important;
+  border: 1px solid rgba(212, 175, 55, 0.36) !important;
+  color: #f8fafc !important;
+}
+
+body #booking-modal h1,
+body #booking-modal h2,
+body #booking-modal h3,
+body #booking-modal h4,
+body #booking-modal label,
+body #booking-modal .text-slate-900,
+body #booking-modal .text-slate-800,
+body #booking-modal .text-slate-700,
+body #booking-modal .text-gray-900,
+body #booking-modal .text-gray-800,
+body #booking-modal .text-gray-700 {
+  color: #f8fafc !important;
+}
+
+body #booking-modal p,
+body #booking-modal span,
+body #booking-modal .text-slate-600,
+body #booking-modal .text-slate-500,
+body #booking-modal .text-gray-600,
+body #booking-modal .text-gray-500 {
+  color: #e2e8f0 !important;
+}
+
+body #booking-modal #modal-trip-title {
+  color: #facc15 !important;
+}
+
+body #booking-modal #modal-time-badge,
+body #booking-modal #modal-counter-badge {
+  background: rgba(5, 14, 27, 0.86) !important;
+  border: 1px solid rgba(212, 175, 55, 0.38) !important;
+  color: #fde68a !important;
+}
+
+body #booking-modal #close-booking-modal-btn {
+  background: rgba(8, 22, 42, 0.9) !important;
+  border: 1px solid rgba(212, 175, 55, 0.38) !important;
+  color: #facc15 !important;
+}
+
+body #booking-modal input,
+body #booking-modal select,
+body #booking-modal textarea {
+  background: rgba(5, 14, 27, 0.88) !important;
+  border: 1px solid rgba(212, 175, 55, 0.35) !important;
+  color: #f8fafc !important;
+}
+
+body #booking-modal input::placeholder {
+  color: #94a3b8 !important;
+}
+
+body #booking-modal #live-price-box,
+body #booking-modal #live-price-box * {
+  color: #f8fafc !important;
+}
+
+body #booking-modal #live-price-total-val {
+  color: #facc15 !important;
+}
+
+body #booking-modal #booking-form button[type="submit"],
+body #booking-modal #booking-form button[type="submit"] * {
+  background: linear-gradient(135deg, #d4af37 0%, #facc15 100%) !important;
+  color: #050e1b !important;
+  font-weight: 800 !important;
+}
+
+/* 3. كتلة الكرييتور الزجاجية الغامقة في الفوتر */
+.creator-glass-card {
+  background: linear-gradient(135deg, rgba(8, 22, 42, 0.84) 0%, rgba(5, 14, 27, 0.92) 100%) !important;
+  backdrop-filter: blur(22px) saturate(145%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(145%) !important;
+  border: 1px solid rgba(212, 175, 55, 0.32) !important;
+  box-shadow: 0 16px 38px -14px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+}
+
+/* 4. عناوين الكروت بدون أي شريط ذهبي كامل — نص أبيض/ذهبي فاتح نضيف على الخلفية الغامقة */
+.trip-card-3d::before {
+  display: none !important;
+}
+
+.trip-card-3d h3,
+.trip-card-3d h3 a,
+.trip-card-3d h3 span {
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  border: none !important;
+  padding: 0 !important;
+  color: #f8fafc !important;
+}
+
+.trip-card-3d:hover h3 {
+  color: #fde68a !important;
+}
+
+/* 5. إخفاء زرار واتساب العائم لو كان مزاحم أو تأمين ألوانه على الغامق */
+body footer .bg-white,
+body footer .bg-slate-100,
+body footer .bg-slate-50 {
+  background: rgba(8, 22, 42, 0.78) !important;
+  border-color: rgba(212, 175, 55, 0.28) !important;
+  color: #f8fafc !important;
+}
+
+/* 6. تأمين الموبايل (390px): بدون سكرول أفقي أو قص أو خلفيات بيضاء */
+@media (max-width: 640px) {
+  html, body {
+    max-width: 100vw !important;
+    overflow-x: hidden !important;
+  }
+
+  header > div {
+    padding-inline: 0.75rem !important;
+    gap: 0.4rem !important;
+  }
+
+  header .bg-white,
+  header .bg-slate-50,
+  header .bg-slate-100 {
+    padding-inline: 0.55rem !important;
+    padding-block: 0.3rem !important;
+    font-size: 0.72rem !important;
+  }
+
+  .egypt-hero-3d-host {
+    padding-top: 1.5rem !important;
+    padding-bottom: 2.25rem !important;
+  }
+
+  .hero-concierge-glass {
+    padding: 1rem !important;
+  }
+
+  .catalog-filter-glass {
+    padding: 0.85rem !important;
+    border-radius: 0.9rem !important;
+  }
+
+  #booking-modal {
+    padding: 0.5rem !important;
+  }
+
+  #booking-modal > div {
+    max-height: 92vh !important;
+    overflow-y: auto !important;
+    border-radius: 0.9rem !important;
+  }
+}
