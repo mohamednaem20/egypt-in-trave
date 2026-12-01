@@ -14,9 +14,7 @@
   }
 
   function injectEgyptianHeroScene() {
-    const hero =
-      document.querySelector("header + section") ||
-      document.querySelector("section");
+    const h1El = document.querySelector("h1"); const hero = (h1El && h1El.closest("section")) || document.querySelector("header + section") || document.querySelector("section");
     if (!hero || document.getElementById("egypt-scenic-layer")) return;
 
     hero.classList.add("egypt-hero-3d-host");
