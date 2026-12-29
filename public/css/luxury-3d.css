@@ -944,3 +944,173 @@ body footer .bg-slate-50 {
     padding: 0.55rem 0.65rem;
   }
 }
+
+/* === SFE HEADER & HOVER CONTRAST FIX === */
+/* 1) كبسولة الحجز والاستعلام 24/7 في الهيدر (علامة السماعة فقط - بدون المساس بزر واتساب الأخضر) */
+header .sfe-inquiry-pill,
+nav .sfe-inquiry-pill,
+.sfe-inquiry-pill,
+header .sfe-inquiry-pill:hover,
+nav .sfe-inquiry-pill:hover,
+.sfe-inquiry-pill:hover,
+.sfe-inquiry-pill:focus,
+.sfe-inquiry-pill:focus-visible,
+.sfe-inquiry-pill:active {
+  background: #060911 !important;
+  background-color: #060911 !important;
+  background-image: none !important;
+  border: 1px solid rgba(251, 191, 36, 0.52) !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.55) !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  color: #fbbf24 !important;
+}
+
+.sfe-inquiry-pill > div:not(.sfe-inquiry-icon),
+.sfe-inquiry-pill > span:not(.sfe-inquiry-icon),
+.sfe-inquiry-pill > a:not(.sfe-inquiry-icon),
+.sfe-inquiry-pill .sfe-inquiry-inner-clear {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+.sfe-inquiry-pill .sfe-inquiry-label,
+.sfe-inquiry-pill:hover .sfe-inquiry-label,
+.sfe-inquiry-label,
+.sfe-inquiry-label * {
+  color: #fbbf24 !important;
+  -webkit-text-fill-color: #fbbf24 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  text-shadow: none !important;
+  background: transparent !important;
+}
+
+.sfe-inquiry-pill .sfe-inquiry-phone,
+.sfe-inquiry-pill:hover .sfe-inquiry-phone,
+.sfe-inquiry-phone,
+.sfe-inquiry-phone * {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  text-shadow: none !important;
+  background: transparent !important;
+  direction: ltr !important;
+  unicode-bidi: embed !important;
+}
+
+.sfe-inquiry-pill .sfe-inquiry-icon,
+.sfe-inquiry-pill:hover .sfe-inquiry-icon,
+.sfe-inquiry-icon {
+  background: #0c1322 !important;
+  background-color: #0c1322 !important;
+  background-image: none !important;
+  border: 1px solid rgba(251, 191, 36, 0.58) !important;
+  color: #fbbf24 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  box-shadow: none !important;
+}
+
+.sfe-inquiry-icon i,
+.sfe-inquiry-icon svg {
+  color: #fbbf24 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+.sfe-inquiry-icon svg:not([fill="none"]) {
+  fill: #fbbf24 !important;
+}
+
+.sfe-inquiry-icon svg[fill="none"],
+.sfe-inquiry-icon svg[fill="none"] * {
+  fill: none !important;
+  stroke: #fbbf24 !important;
+}
+
+.sfe-inquiry-icon svg path[stroke]:not([stroke="none"]),
+.sfe-inquiry-icon svg circle[stroke]:not([stroke="none"]),
+.sfe-inquiry-icon svg rect[stroke]:not([stroke="none"]),
+.sfe-inquiry-icon svg line[stroke]:not([stroke="none"]),
+.sfe-inquiry-icon svg polyline[stroke]:not([stroke="none"]) {
+  stroke: #fbbf24 !important;
+}
+
+/* 2) تثبيت لون الكتابة الأسود على أي خلفية ذهبية/صفراء أو فاتحة حتى مع الوقوف بالماوس */
+.sfe-on-bright,
+.sfe-on-bright *,
+.sfe-on-bright:hover,
+.sfe-on-bright:hover *,
+.sfe-on-bright:focus,
+.sfe-on-bright:focus *,
+.group:hover .sfe-on-bright,
+.group:hover .sfe-on-bright *,
+article:hover .sfe-on-bright,
+article:hover .sfe-on-bright *,
+.trip-card-3d:hover .sfe-on-bright,
+.trip-card-3d:hover .sfe-on-bright *,
+#trips-grid > div:hover .sfe-on-bright,
+#trips-grid > div:hover .sfe-on-bright *,
+#trips-grid [class*="bg-amber-"],
+#trips-grid [class*="bg-amber-"] *,
+#trips-grid [class*="bg-amber-"]:hover,
+#trips-grid [class*="bg-amber-"]:hover *,
+#trips-grid [class*="bg-yellow-"],
+#trips-grid [class*="bg-yellow-"] *,
+#trips-grid [class*="bg-yellow-"]:hover,
+#trips-grid [class*="bg-yellow-"]:hover *,
+#trips-grid [class*="hover\:bg-amber-"]:hover,
+#trips-grid [class*="hover\:bg-amber-"]:hover *,
+#trips-grid [class*="hover\:bg-yellow-"]:hover,
+#trips-grid [class*="hover\:bg-yellow-"]:hover *,
+#trips-grid .group:hover [class*="group-hover\:bg-amber-"],
+#trips-grid .group:hover [class*="group-hover\:bg-amber-"] *,
+#trips-grid .group:hover [class*="group-hover\:bg-yellow-"],
+#trips-grid .group:hover [class*="group-hover\:bg-yellow-"] *,
+button[class*="bg-amber-"]:not(.sfe-skip-contrast),
+button[class*="bg-amber-"]:not(.sfe-skip-contrast):hover,
+button[class*="bg-yellow-"]:not(.sfe-skip-contrast),
+button[class*="bg-yellow-"]:not(.sfe-skip-contrast):hover,
+button[class*="hover\:bg-amber-"]:hover,
+button[class*="hover\:bg-yellow-"]:hover,
+button.active[class*="bg-"],
+[aria-pressed="true"][class*="bg-amber-"],
+[aria-pressed="true"][class*="bg-yellow-"],
+[aria-selected="true"][class*="bg-amber-"],
+[aria-selected="true"][class*="bg-yellow-"] {
+  color: #060911 !important;
+  -webkit-text-fill-color: #060911 !important;
+}
+
+/* 3) تثبيت عناوين الكروت ذات الخلفية الغامقة (مثل السفاري) بالذهبي وعدم قلبها أبيض عند hover */
+.sfe-on-dark-title,
+.sfe-on-dark-title *,
+.sfe-on-dark-title:hover,
+.sfe-on-dark-title:hover *,
+.group:hover .sfe-on-dark-title,
+.group:hover .sfe-on-dark-title *,
+article:hover .sfe-on-dark-title,
+article:hover .sfe-on-dark-title *,
+.trip-card-3d:hover .sfe-on-dark-title,
+.trip-card-3d:hover .sfe-on-dark-title *,
+#trips-grid > div:hover .sfe-on-dark-title,
+#trips-grid > div:hover .sfe-on-dark-title * {
+  color: #fbbf24 !important;
+  -webkit-text-fill-color: #fbbf24 !important;
+}
+
+/* 4) ضمان وضوح خيارات قائمة اللغة وأي قائمة منسدلة */
+select option {
+  background-color: #060911 !important;
+  color: #f8fafc !important;
+}
+select option:hover,
+select option:checked {
+  background-color: #fbbf24 !important;
+  color: #060911 !important;
+}
