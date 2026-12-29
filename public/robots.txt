@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
-Sitemap: https://egypt-in-travel-eg.vercel.app/sitemap.xml
+Sitemap: https://www.sunfunegypt.company/sitemap.xml
