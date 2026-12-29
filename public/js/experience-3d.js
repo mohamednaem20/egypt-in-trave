@@ -712,3 +712,217 @@
     bootRuntimeSync();
   }
 })();
+
+/* === RICH TRIP DESCRIPTIONS & AUTO TRANSLATION === */
+(function () {
+  const TRIP_DESCRIPTIONS = {"orange-bay": {"ar": "أحلى يوم بحر في الغردقة على جزيرة أورانج باي؛ بنطلع بالمركب من الصبح، بنعمل وقفتين سنوركلينج في أماكن كلها سمك وشعب مرجانية ألوان، وبنقعد على الجزيرة نفسها تستمتع بالرملة البيضا والميه الفيروزي والتصوير. معاك الانتقالات من الفندق والغداء والمشروبات على المركب ومعدات السنوركلينج، ومتاح باقات مختلفة حسب اللي يناسبك. ابعتلنا على الواتساب نعرفك مواعيد التحرك من فندقك ونختارلك الباقة المناسبة.", "en": "The best sea day in Hurghada on Orange Bay Island: we set sail in the morning, make two snorkeling stops at colorful coral reefs teeming with fish, and unwind on the island's white sand and turquoise water for great photos. Hotel transfers, lunch, onboard drinks, and snorkeling gear are included, with several package options available. Message us on WhatsApp for your hotel pickup time and the package that suits you best.", "de": "Der schönste Tag auf dem Roten Meer auf Orange Bay: Morgens legen wir mit dem Boot ab, machen zwei Schnorchelstopps an bunten Korallenriffen voller Fische und entspannen auf der Insel mit weißem Sand und türkisfarbenem Wasser – ideal für tolle Fotos. Hoteltransfer, Mittagessen, Getränke an Bord und Schnorchelausrüstung sind inklusive; verschiedene Pakete stehen zur Wahl. Schreib uns auf WhatsApp für deine Abholzeit und das passende Paket.", "ru": "Лучший морской день в Хургаде на острове Орандж Бэй: утром отправляемся на яхте, делаем две остановки для снорклинга у ярких коралловых рифов с рыбами, а затем отдыхаем на острове с белым песком и бирюзовой водой — идеально для фото. Трансфер из отеля, обед, напитки на борту и снаряжение включены; доступны разные пакеты. Напишите нам в WhatsApp, чтобы уточнить время выезда и подобрать вариант.", "fr": "La plus belle journée en mer à Hurghada sur l'île d'Orange Bay : départ en bateau le matin, deux arrêts snorkeling au-dessus de récifs coralliens colorés et détente sur le sable blanc et l'eau turquoise pour de superbes photos. Transferts depuis l'hôtel, déjeuner, boissons à bord et équipement de snorkeling inclus, avec plusieurs formules au choix. Écrivez-nous sur WhatsApp pour votre horaire de prise en charge et la formule adaptée.", "it": "La più bella giornata di mare a Hurghada sull'isola di Orange Bay: partiamo al mattino in barca, facciamo due soste per lo snorkeling tra coralli colorati e pesci, poi relax sulla spiaggia bianca e acqua turchese perfetta per le foto. Trasferimenti dall'hotel, pranzo, bevande a bordo e attrezzatura inclusi, con diversi pacchetti disponibili. Scrivici su WhatsApp per l'orario di ritiro e il pacchetto ideale.", "es": "El mejor día de mar en Hurghada en la isla de Orange Bay: salimos en barco por la mañana, hacemos dos paradas de snorkel en arrecifes llenos de peces y disfrutamos de la arena blanca y el agua turquesa para fotos increíbles. Incluye traslados desde el hotel, almuerzo, bebidas a bordo y equipo de snorkel, con varios paquetes disponibles. Escríbenos por WhatsApp para conocer tu horario de recogida y el paquete ideal.", "pl": "Najlepszy dzień na morzu w Hurghadzie na wyspie Orange Bay: wypływamy rano łodzią, robimy dwa przystanki na snorkeling przy kolorowych rafach koralowych pełnych ryb i odpoczywamy na białym piasku i turkusowej wodzie idealnej do zdjęć. Transfer z hotelu, obiad, napoje na pokładzie i sprzęt do snorkelingu są w cenie; dostępne są różne pakiety. Napisz do nas na WhatsApp, aby sprawdzić godzinę odbioru i wybrać pakiet.", "cs": "Nejlepší den na moři v Hurghadě na ostrově Orange Bay: ráno vyplouváme lodí, čekají nás dvě zastávky na šnorchlování u pestrých korálových útesů plných ryb a odpočinek na ostrově s bílým pískem a tyrkysovou vodou. Transfer z hotelu, oběd, nápoje na palubě i vybavení na šnorchlování jsou v ceně a na výběr je několik balíčků. Napište nám na WhatsApp pro čas vyzvednutí a vhodný balíček.", "uk": "Найкращий морський день у Хургаді на острові Орандж Бей: вранці вирушаємо на яхті, робимо дві зупинки для снорклінгу біля яскравих коралових рифів із рибами та відпочиваємо на білому піску й бірюзовій воді. Трансфер з готелю, обід, напої на борту та спорядження включено; доступні різні пакети. Напишіть нам у WhatsApp, щоб дізнатися час виїзду та підібрати пакет.", "nl": "De mooiste dag op zee in Hurghada op Orange Bay: we vertrekken in de ochtend per boot, maken twee snorkelstops bij kleurrijke koraalriffen vol vissen en genieten op het witte zand en turquoise water. Hoteltransfers, lunch, drankjes aan boord en snorkelspullen zijn inbegrepen, met verschillende pakketten. Stuur ons een bericht via WhatsApp voor de ophaaltijd en het beste pakket."}, "paradise-island": {"ar": "لو بتدور على روقان البحر وجمال المالديف في الغردقة، جزيرة بارادايس هي الاختيار الصح. اليوم بيشمل رحلة باليخت، وقفات سنوركلينج، وقت حر على شاطئ الجزيرة، وغداء بوفيه مفتوح ومشروبات طول اليوم، غير الانتقالات من وإلى باب الفندق. فيه أكتر من برنامج للرحلة دي (عادي أو شامل ألعاب مائية)، كلمنا على الواتساب عشان نحددلك الميعاد والتفاصيل.", "en": "If you are looking for pure sea relaxation and Maldives-like vibes in Hurghada, Paradise Island is the perfect choice. The day includes a yacht cruise, snorkeling stops, free time on the island beach, an open buffet lunch, all-day drinks, and round-trip hotel transfers. Multiple options are available (standard or with water sports). Message us on WhatsApp to confirm your date and details.", "de": "Wenn du pure Entspannung auf dem Meer und Malediven-Feeling in Hurghada suchst, ist Paradise Island genau das Richtige. Der Tag umfasst eine Yachtfahrt, Schnorchelstopps, freie Zeit am Inselstrand, ein offenes Mittagsbuffet, Getränke den ganzen Tag sowie Transfers ab und bis zum Hotel. Mehrere Programme stehen zur Wahl (Standard oder inkl. Wassersport). Schreib uns auf WhatsApp für Termin und Details.", "ru": "Если вы ищете спокойный морской отдых и атмосферу Мальдив в Хургаде, остров Парадайз — идеальный выбор. В программу входят прогулка на яхте, остановки для снорклинга, свободное время на пляже острова, обед — шведский стол, напитки весь день и трансфер от/до отеля. Доступно несколько вариантов (стандарт или с водными развлечениями). Напишите нам в WhatsApp для уточнения даты и деталей.", "fr": "Si vous recherchez calme et ambiance des Maldives à Hurghada, Paradise Island est le choix idéal. La journée comprend une croisière en yacht, des arrêts snorkeling, du temps libre sur la plage, un déjeuner buffet à volonté, des boissons toute la journée et les transferts aller-retour depuis votre hôtel. Plusieurs formules existent (classique ou avec sports nautiques). Contactez-nous sur WhatsApp pour fixer la date et les détails.", "it": "Se cerchi relax assoluto sul mare e un'atmosfera da Maldive a Hurghada, Paradise Island è la scelta giusta. La giornata include crociera in yacht, soste per lo snorkeling, tempo libero in spiaggia, pranzo a buffet aperto, bevande tutto il giorno e trasferimenti A/R dall'hotel. Disponibili più programmi (standard o con sport acquatici). Scrivici su WhatsApp per fissare data e dettagli.", "es": "Si buscas tranquilidad en el mar y un ambiente tipo Maldivas en Hurghada, Paradise Island es la elección perfecta. El día incluye paseo en yate, paradas de snorkel, tiempo libre en la playa, almuerzo buffet abierto, bebidas todo el día y traslados de ida y vuelta al hotel. Hay varias opciones (estándar o con deportes acuáticos). Escríbenos por WhatsApp para confirmar fecha y detalles.", "pl": "Jeśli szukasz spokoju na morzu i maldiwskiego klimatu w Hurghadzie, wyspa Paradise to idealny wybór. Dzień obejmuje rejs jachtem, przystanki na snorkeling, czas wolny na plaży, obiad w formie otwartego bufetu, napoje przez cały dzień oraz transfer z i do hotelu. Dostępnych jest kilka wariantów (standard lub ze sportami wodnymi). Napisz do nas na WhatsApp, aby ustalić termin i szczegóły.", "cs": "Pokud hledáte klid u moře a atmosféru Malediv v Hurghadě, ostrov Paradise je tou pravou volbou. Den zahrnuje plavbu jachtou, zastávky na šnorchlování, volný čas na pláži ostrova, oběd formou bufetu, nápoje po celý den a transfer z i do hotelu. K dispozici je více programů (standardní nebo s vodními sporty). Napište nám na WhatsApp pro domluvení termínu a detailů.", "uk": "Якщо ви шукаєте спокійний морський відпочинок та атмосферу Мальдів у Хургаді, острів Парадайз — ідеальний вибір. День включає прогулянку на яхті, зупинки для снорклінгу, вільний час на пляжі, обід шведський стіл, напої протягом дня та трансфер з/до готелю. Доступні різні програми (стандарт або з водними розвагами). Напишіть нам у WhatsApp, щоб узгодити дату та деталі.", "nl": "Zoek je ontspanning op zee en een Malediven-sfeer in Hurghada, dan is Paradise Island de juiste keuze. De dag omvat een jachttocht, snorkelstops, vrije tijd op het strand, een open lunchbuffet, drankjes de hele dag en hoteltransfers heen en terug. Er zijn meerdere opties (standaard of met watersport). Stuur ons een WhatsApp voor datum en details."}, "super-safari": {"ar": "مغامرة كاملة في صحراء الغردقة تبدأ من بعد الظهر؛ هتسوق بيتش باجي وسبايدر كار وسط الجبال، وتركب جمل في القرية البدوية وتشرب شاي بدوي وتعرف حياتهم، وبعدها عشاء بدوي وحفلة شرقي وتنورة تحت النجوم. الرحلة شاملة الانتقالات والعشاء والمشروبات، ومتاح برامج نص يوم أو يوم كامل. ابعتلنا اسم فندقك على الواتساب نأكدلك ميعاد التحرك والباقة.", "en": "A full Hurghada desert adventure starting in the afternoon: ride a quad bike (beach buggy) and spider car through the mountains, enjoy a camel ride in a Bedouin village with traditional tea, then experience a Bedouin dinner with an Oriental and Tanoura show under the stars. Transfers, dinner, and drinks are included, with half-day or full-day programs available. Send us your hotel name on WhatsApp to confirm pickup time and package.", "de": "Ein echtes Wüstenabenteuer ab Hurghada ab dem Nachmittag: Fahre Quad und Spider Car durch die Berge, reite auf einem Kamel im Beduinendorf, trinke Beduinentee und genieße anschließend ein Beduinen-Abendessen mit Oriental- und Tanoura-Show unter dem Sternenhimmel. Transfer, Abendessen und Getränke sind inklusive; wahlweise Halb- oder Ganztagsprogramm. Schick uns deinen Hotelnamen auf WhatsApp für Abholzeit und Paket.", "ru": "Насыщенное приключение в пустыне Хургады, которое начинается после обеда: катание на квадроцикле и спайдер-каре среди гор, прогулка на верблюде и чай в бедуинской деревне, затем ужин и восточное шоу с танурой под звездами. Трансфер, ужин и напитки включены; доступны программы на полдня и на целый день. Пришлите название отеля в WhatsApp, чтобы подтвердить время выезда и пакет.", "fr": "Une aventure complète dans le désert d'Hurghada dès l'après-midi : conduisez un quad et un spider car dans les montagnes, faites une balade à chameau au village bédouin avec thé traditionnel, puis profitez d'un dîner bédouin et d'un spectacle oriental et tanoura sous les étoiles. Transferts, dîner et boissons inclus, en demi-journée ou journée complète. Envoyez-nous le nom de votre hôtel sur WhatsApp pour confirmer l'horaire et la formule.", "it": "Un'avventura completa nel deserto di Hurghada dal pomeriggio: guida quad e spider car tra le montagne, fai un giro in cammello al villaggio beduino con tè tradizionale, poi cena beduina e spettacolo orientale e tanoura sotto le stelle. Trasferimenti, cena e bevande inclusi; disponibili programmi di mezza giornata o giornata intera. Inviaci il nome del tuo hotel su WhatsApp per confermare orario e pacchetto.", "es": "Una aventura completa en el desierto de Hurghada desde la tarde: conduce quad y spider car entre las montañas, pasea en camello por la aldea beduina con té tradicional y disfruta de cena beduina con espectáculo oriental y tanoura bajo las estrellas. Incluye traslados, cena y bebidas, con opciones de medio día o día completo. Envíanos el nombre de tu hotel por WhatsApp para confirmar la hora y el paquete.", "pl": "Pełna przygoda na pustyni w Hurghadzie rozpoczynająca się po południu: jazda quadem i spider carem wśród gór, przejażdżka na wielbłądzie i herbata w wiosce beduińskiej, a potem kolacja i pokaz orientalny oraz tanoura pod gwiazdami. Transfer, kolacja i napoje są w cenie; dostępne są opcje półdniowe i całodniowe. Wyślij nazwę hotelu na WhatsApp, aby potwierdzić godzinę odbioru i pakiet.", "cs": "Úplné pouštní dobrodružství v Hurghadě začínající odpoledne: jízda na čtyřkolce a spider caru mezi horami, projížďka na velbloudu a čaj v beduínské vesnici, poté beduínská večeře s orientální show a tancem tanoura pod hvězdami. Transfery, večeře i nápoje jsou v ceně; k dispozici je půldenní i celodenní program. Pošlete nám název hotelu na WhatsApp pro potvrzení času a balíčku.", "uk": "Повноцінна пригода в пустелі Хургади з другої половини дня: катання на квадроциклі та спайдер-карі серед гір, прогулянка на верблюді й чай у бедуїнському селі, а потім вечеря та східне шоу з танурою під зорями. Трансфер, вечеря та напої включені; доступні програми на пів дня та на цілий день. Надішліть назву готелю у WhatsApp для підтвердження часу та пакета.", "nl": "Een compleet woestijnavontuur in Hurghada vanaf de middag: rijd per quad en spider car door de bergen, maak een kameelrit in het bedoeïenendorp met traditionele thee en sluit af met een bedoeïenendiner en een oriëntaalse en tanoura-show onder de sterren. Transfers, diner en drankjes zijn inbegrepen; halve of hele dag mogelijk. Stuur de naam van je hotel via WhatsApp voor ophaaltijd en pakket."}, "scuba-diving": {"ar": "سواء أول مرة تنزل تحت الميه أو بتعرف تغطس، الرحلة دي معمولة عشانك؛ بتطلع على يخت مجهز مع مدربين محترفين ينزلوا معاك خطوة بخطوة تشوف الشعب المرجانية عن قرب، مع غداء سخن ومشروبات طول الرحلة وانتقالات من الفندق. متاح غطسة واحدة أو غطستين أو سنوركلينج بس للمرافقين. تواصل معانا على الواتساب عشان نظبطلك البرنامج المناسب ليك.", "en": "Whether it is your first time underwater or you are already an experienced diver, this trip is designed for you. Cruise on a fully equipped yacht with professional instructors guiding you step by step among vibrant coral reefs, with a hot lunch, all-day drinks, and hotel transfers included. Choose one dive, two dives, or snorkeling only for companions. Message us on WhatsApp to set up the right program for you.", "de": "Egal ob dein erster Tauchgang oder bereits erfahren – dieser Ausflug ist genau für dich gemacht. Es geht auf eine voll ausgestattete Yacht mit professionellen Tauchlehrern, die dich Schritt für Schritt zu den Korallenriffen begleiten, inkl. warmem Mittagessen, Getränken und Hoteltransfer. Wahlweise 1 Tauchgang, 2 Tauchgänge oder nur Schnorcheln für Begleitpersonen. Schreib uns auf WhatsApp für dein passendes Programm.", "ru": "Неважно, ныряете вы впервые или уже имеете опыт — эта поездка создана для вас. Вас ждет оборудованная яхта и профессиональные инструкторы, которые проведут вас шаг за шагом к коралловым рифам, а также горячий обед, напитки и трансфер из отеля. Можно выбрать одно или два погружения либо снорклинг для сопровождающих. Напишите нам в WhatsApp, чтобы подобрать подходящую программу.", "fr": "Que ce soit votre première plongée ou que vous soyez déjà expérimenté, cette excursion est faite pour vous. Embarquez sur un yacht tout équipé avec des moniteurs professionnels qui vous accompagnent pas à pas près des récifs coralliens, avec déjeuner chaud, boissons et transferts inclus. Au choix : une plongée, deux plongées ou snorkeling seul pour les accompagnants. Contactez-nous sur WhatsApp pour organiser votre programme.", "it": "Che sia la tua prima volta sott'acqua o tu sia già esperto, questa gita fa per te. Si parte su uno yacht attrezzato con istruttori professionisti che ti seguono passo dopo passo tra la barriera corallina, con pranzo caldo, bevande tutto il giorno e trasferimenti dall'hotel inclusi. Disponibili 1 immersione, 2 immersioni o solo snorkeling per accompagnatori. Scrivici su WhatsApp per organizzare il programma perfetto.", "es": "Ya sea tu primera vez bajo el agua o tengas experiencia, esta excursión es para ti. Navega en un yate equipado con instructores profesionales que te guían paso a paso junto a los arrecifes de coral, con almuerzo caliente, bebidas todo el día y traslados incluidos. Puedes elegir una inmersión, dos inmersiones o solo snorkel para acompañantes. Escríbenos por WhatsApp para preparar tu programa ideal.", "pl": "Niezależnie od tego, czy to Twój pierwszy raz pod wodą, czy już nurkujesz, ten rejs jest dla Ciebie. Wypływasz wyposażonym jachtem z profesjonalnymi instruktorami, którzy krok po kroku pokażą Ci rafę koralową; w cenie ciepły obiad, napoje i transfer z hotelu. Do wyboru 1 nurkowanie, 2 nurkowania lub sam snorkeling dla osób towarzyszących. Napisz do nas na WhatsApp, aby dopasować program.", "cs": "Ať už se potápíte poprvé, nebo máte zkušenosti, tento výlet je přesně pro vás. Vyplujete na vybavené jachtě s profesionálními instruktory, kteří vás krok za krokem provedou kolem korálových útesů, včetně teplého oběda, nápojů a hotelového transferu. Na výběr 1 ponor, 2 ponory nebo jen šnorchlování pro doprovod. Napište nám na WhatsApp a domluvíme ideální program.", "uk": "Неважливо, занурюєтесь ви вперше чи вже маєте досвід — ця поїздка створена для вас. На вас чекає обладнана яхта з професійними інструкторами, гарячий обід, напої протягом усього дня та трансфер з готелю. Доступно 1 або 2 занурення або лише снорклінг для супроводжуючих. Напишіть нам у WhatsApp, щоб підібрати вашу програму.", "nl": "Of het nu je eerste duik is of je al ervaring hebt, deze trip is voor jou gemaakt. Je vaart op een volledig uitgerust jacht met professionele instructeurs die je stap voor stap langs de koraalriffen begeleiden, inclusief warme lunch, drankjes en hoteltransfers. Kies uit 1 duik, 2 duiken of alleen snorkelen voor reisgenoten. Stuur ons een WhatsApp om jouw ideale programma samen te stellen."}, "submarine": {"ar": "اتفرج على جمال البحر الأحمر والشعب المرجانية والأسماك الملونة من غير ما تبل هدومك؛ مناسبة جداً للعائلات والأطفال وكبار السن. بتقعد في كابينة مكيفة تحت سطح الميه ببانوراما زجاج واسعة، وكمان بيكون فيه وقت سنوركلينج للي حابب ينزل الميه. فيه مواعيد صباحية وبعد الظهر، ابعتلنا على الواتساب نختارلك الميعاد الأنسب ليك.", "en": "Discover the beauty of the Red Sea, coral reefs, and colorful fish without getting wet—ideal for families, children, and seniors. Relax inside an air-conditioned underwater cabin with wide panoramic glass windows, plus snorkeling time for those who want to jump in. Morning and afternoon slots are available; message us on WhatsApp to choose the best time for you.", "de": "Entdecke die Schönheit des Roten Meeres, Korallenriffe und bunte Fische, ohne nass zu werden – perfekt für Familien, Kinder und Senioren. Genieße eine klimatisierte Unterwasserkabine mit großen Panoramafenstern sowie Zeit zum Schnorcheln für alle, die ins Wasser möchten. Vormittags- und Nachmittagstermine verfügbar – schreib uns auf WhatsApp für die beste Uhrzeit.", "ru": "Полюбуйтесь красотой Красного моря, коралловыми рифами и яркими рыбами, даже не намочив одежду — отлично подходит для семей, детей и пожилых гостей. Вы сидите в кондиционированной подводной кабине с широкими панорамными окнами, а для желающих предусмотрено время для снорклинга. Есть утренние и дневные рейсы — напишите в WhatsApp, чтобы выбрать удобное время.", "fr": "Admirez la beauté de la mer Rouge, les récifs coralliens et les poissons colorés sans vous mouiller : idéal pour les familles, enfants et seniors. Installez-vous dans une cabine climatisée sous l'eau avec de larges baies vitrées panoramiques, plus un moment snorkeling pour ceux qui souhaitent se baigner. Créneaux matin et après-midi disponibles ; écrivez-nous sur WhatsApp pour choisir le vôtre.", "it": "Ammira la bellezza del Mar Rosso, la barriera corallina e i pesci colorati senza bagnarti: ideale per famiglie, bambini e senior. Siediti in una cabina climatizzata sotto il livello del mare con ampie vetrate panoramiche, più tempo per lo snorkeling per chi vuole entrare in acqua. Disponibili turni mattutini e pomeridiani: scrivici su WhatsApp per scegliere l'orario migliore.", "es": "Contempla la belleza del Mar Rojo, los corales y los peces de colores sin mojarte: ideal para familias, niños y personas mayores. Relájate en una cabina climatizada bajo el agua con amplios ventanales panorámicos, además de tiempo de snorkel para quienes quieran nadar. Hay salidas por la mañana y por la tarde; escríbenos por WhatsApp para elegir tu horario.", "pl": "Podziwiaj piękno Morza Czerwonego, rafy koralowe i kolorowe ryby bez moczenia się – idealna propozycja dla rodzin, dzieci i seniorów. Siedzisz w klimatyzowanej podwodnej kabinie z szerokimi oknami panoramicznymi, a dla chętnych jest też czas na snorkeling. Dostępne są rejsy poranne i popołudniowe – napisz do nas na WhatsApp, aby wybrać najlepszą godzinę.", "cs": "Obdivujte krásu Rudého moře, korálových útesů a barevných ryb, aniž byste se namočili – ideální pro rodiny, děti i seniory. Sedíte v klimatizované podvodné kabině s širokými panoramatickými okny a pro zájemce nechybí ani čas na šnorchlování. Nabízíme dopolední i odpolední časy – napište nám na WhatsApp pro výběr ideálního termínu.", "uk": "Милуйтеся красою Червоного моря, коралами та яскравими рибами, не намочивши одяг — ідеально для сімей, дітей і людей старшого віку. Ви відпочиваєте в кондиційованій підводній кабіні з панорамними вікнами, а для охочих є час на снорклінг. Доступні ранкові та денні рейси — напишіть у WhatsApp, щоб обрати зручний час.", "nl": "Bewonder de Rode Zee, koraalriffen en kleurrijke vissen zonder nat te worden — ideaal voor gezinnen, kinderen en senioren. Neem plaats in een gekoelde onderwatercabine met grote panoramaramen, plus snorkeltijd voor wie het water in wil. Ochtend- en middagtijden zijn beschikbaar; stuur ons een WhatsApp voor de beste tijd."}, "luxor": {"ar": "يوم في تاريخ الفراعنة من الغردقة للأقصر في باصات مكيفة ومريحة؛ بتزور معبد الكرنك، وادي الملوك، معبد حتشبسوت، وتمثالي ممنون، مع مرشد سياحي بيشرحلك كل حاجة ببساطة، والغداء في مطعم هناك. متاح الرحلة في جروب أو عربية خاصة ليك ولعيلتك. كلمنا على الواتساب نعرفك تفاصيل الباقتين وميعاد التحرك من فندقك.", "en": "Step into the history of the Pharaohs on a full-day trip from Hurghada to Luxor in comfortable air-conditioned coaches. Visit Karnak Temple, the Valley of the Kings, Hatshepsut Temple, and the Colossi of Memnon with an expert tour guide and lunch at a local restaurant. Available as a group tour or private car for you and your family. Message us on WhatsApp for both package details and your hotel pickup time.", "de": "Ein Tag in der Geschichte der Pharaonen von Hurghada nach Luxor im komfortablen, klimatisierten Bus. Besuche den Karnak-Tempel, das Tal der Könige, den Hatschepsut-Tempel und die Memnonkolosse mit erfahrenem Reiseleiter und Mittagessen im Restaurant. Wahlweise in der Gruppe oder im privaten Auto für dich und deine Familie. Schreib uns auf WhatsApp für Details zu beiden Paketen und deine Abholzeit.", "ru": "День в истории фараонов из Хургады в Луксор на комфортном автобусе с кондиционером: Карнакский храм, Долина царей, храм Хатшепсут и колоссы Мемнона в сопровождении гида, а также обед в ресторане. Доступно в группе или на индивидуальном авто для вас и вашей семьи. Напишите нам в WhatsApp, чтобы узнать детали обоих вариантов и время выезда.", "fr": "Une journée dans l'histoire des pharaons d'Hurghada à Louxor en bus climatisé tout confort : visitez le temple de Karnak, la Vallée des Rois, le temple d'Hatchepsout et les colosses de Memnon avec un guide touristique et déjeuner au restaurant. Disponible en groupe ou en voiture privée pour votre famille. Contactez-nous sur WhatsApp pour les détails des deux formules et l'horaire de départ.", "it": "Una giornata nella storia dei Faraoni da Hurghada a Luxor in pullman climatizzato e comodo: visita il Tempio di Karnak, la Valle dei Re, il Tempio di Hatshepsut e i Colossi di Memnone con guida esperta e pranzo al ristorante. Disponibile in gruppo o con auto privata per te e la tua famiglia. Scrivici su WhatsApp per i dettagli dei due pacchetti e l'orario di ritiro.", "es": "Un día en la historia de los faraones de Hurghada a Luxor en cómodo autobús con aire acondicionado: visita el Templo de Karnak, el Valle de los Reyes, el Templo de Hatshepsut y los Colosos de Memnón con guía turístico y almuerzo en restaurante. Disponible en grupo o en coche privado para ti y tu familia. Escríbenos por WhatsApp para conocer ambos paquetes y tu hora de recogida.", "pl": "Dzień w historii faraonów z Hurghady do Luksoru wygodnym, klimatyzowanym autokarem: świątynia w Karnaku, Dolina Królów, świątynia Hatszepsut oraz Kolosy Memnona z przewodnikiem i obiadem w restauracji. Dostępne w grupie lub prywatnym samochodem dla Ciebie i Twojej rodziny. Napisz na WhatsApp, aby poznać szczegóły obu pakietów i godzinę odbioru.", "cs": "Den v historii faraonů z Hurghady do Luxoru v pohodlném klimatizovaném autobuse: navštívíte chrám v Karnaku, Údolí králů, chrám královny Hatšepsut a Memnonovy kolosy s průvodcem a obědem v restauraci. K dispozici ve skupině nebo soukromým vozem pro vás a vaši rodinu. Napište nám na WhatsApp pro detaily obou balíčků a čas vyzvednutí.", "uk": "День в історії фараонів із Хургади до Луксора на комфортному автобусі з кондиціонером: Карнакський храм, Долина царів, храм Хатшепсут та колоси Мемнона з гідом і обідом у ресторані. Доступно у групі або на приватному авто для вас і вашої родини. Напишіть нам у WhatsApp, щоб дізнатися деталі обох пакетів і час виїзду.", "nl": "Een dag door de geschiedenis van de farao's van Hurghada naar Luxor in een comfortabele bus met airco: bezoek de Karnaktempel, de Vallei der Koningen, de tempel van Hatsjepsoet en de Kolossen van Memnon met gids en lunch in een restaurant. Beschikbaar in een groep of met privéauto voor jou en je gezin. Stuur ons een WhatsApp voor beide pakketten en je ophaaltijd."}, "cairo": {"ar": "زور أهرامات الجيزة وأبو الهول والمتحف المصري في رحلة منظمة من الغردقة؛ شاملة الانتقالات، المرشد السياحي، ووجبة الغداء. تقدر تختار تسافر بالباص السياحي أو بالطيران حسب وقتك وميزانيتك. ابعتلنا على الواتساب نقولك فرق الباقات ونرتبلك كل تفاصيل اليوم.", "en": "Visit the Pyramids of Giza, the Great Sphinx, and the Egyptian Museum on a well-organized day trip from Hurghada, including transfers, a tour guide, and lunch. Choose to travel by tourist coach or by flight to match your schedule and budget. Message us on WhatsApp to compare packages and arrange every detail of your day.", "de": "Besuche die Pyramiden von Gizeh, die Große Sphinx und das Ägyptische Museum auf einer organisierten Tour ab Hurghada – inklusive Transfers, Reiseleiter und Mittagessen. Wähle die Anreise per Reisebus oder Flug, passend zu deinem Zeitplan und Budget. Schreib uns auf WhatsApp, um die Pakete zu vergleichen und deinen Tag perfekt zu planen.", "ru": "Посетите пирамиды Гизы, Большого Сфинкса и Египетский музей в организованной поездке из Хургады — с трансферами, гидом и обедом. Можно выбрать поездку на туристическом автобусе или перелет в зависимости от времени и бюджета. Напишите нам в WhatsApp, чтобы сравнить пакеты и спланировать весь день.", "fr": "Visitez les pyramides de Gizeh, le Grand Sphinx et le Musée égyptien lors d'une excursion organisée depuis Hurghada, incluant transferts, guide et déjeuner. Choisissez le trajet en autocar touristique ou en avion selon votre temps et votre budget. Écrivez-nous sur WhatsApp pour comparer les formules et organiser chaque détail de votre journée.", "it": "Visita le Piramidi di Giza, la Grande Sfinge e il Museo Egizio con un'escursione organizzata da Hurghada, completa di trasferimenti, guida turistica e pranzo. Puoi scegliere di viaggiare in bus turistico o in aereo in base al tempo e al budget. Scrivici su WhatsApp per scoprire le differenze tra i pacchetti e organizzare ogni dettaglio.", "es": "Visita las Pirámides de Guiza, la Gran Esfinge y el Museo Egipcio en una excursión organizada desde Hurghada, con traslados, guía turístico y almuerzo incluidos. Elige viajar en autobús turístico o en avión según tu tiempo y presupuesto. Escríbenos por WhatsApp para conocer las diferencias entre paquetes y organizar todo tu día.", "pl": "Odwiedź piramidy w Gizie, Wielkiego Sfinksa i Muzeum Egipskie podczas zorganizowanej wycieczki z Hurghady z transferami, przewodnikiem i obiadem. Wybierz podróż autokarem turystycznym lub samolotem, dopasowaną do czasu i budżetu. Napisz na WhatsApp, aby porównać pakiety i zaplanować każdy szczegół dnia.", "cs": "Navštivte pyramidy v Gíze, Velkou sfingu a Egyptské muzeum během organizovaného výletu z Hurghady včetně transferů, průvodce a oběda. Můžete cestovat turistickým autobusem nebo letecky podle času a rozpočtu. Napište nám na WhatsApp pro porovnání balíčků a naplánování celého dne.", "uk": "Відвідайте піраміди Гізи, Великого Сфінкса та Єгипетський музей в організованій поїздці з Хургади з трансферами, гідом і обідом. Оберіть поїздку автобусом або авіапереліт відповідно до вашого часу та бюджету. Напишіть нам у WhatsApp, щоб порівняти пакети та спланувати весь день.", "nl": "Bezoek de Piramides van Gizeh, de Grote Sfinx en het Egyptisch Museum tijdens een georganiseerde dagtrip vanuit Hurghada, inclusief transfers, gids en lunch. Kies voor reizen per toeristenbus of per vliegtuig, afgestemd op jouw tijd en budget. Stuur ons een WhatsApp om de pakketten te vergelijken en je dag te regelen."}};
+  const TOGGLE_LABELS = {
+    ar: { more: "اقرأ المزيد", less: "إخفاء" },
+    en: { more: "Read more", less: "Show less" },
+    de: { more: "Mehr lesen", less: "Weniger" },
+    ru: { more: "Читать далее", less: "Скрыть" },
+    fr: { more: "Lire plus", less: "Réduire" },
+    it: { more: "Leggi di più", less: "Mostra meno" },
+    es: { more: "Leer más", less: "Ver menos" },
+    pl: { more: "Czytaj więcej", less: "Zwiń" },
+    cs: { more: "Číst více", less: "Skrýt" },
+    uk: { more: "Читати далі", less: "Згорнути" },
+    nl: { more: "Lees meer", less: "Minder" }
+  };
+
+  function getActiveLang() {
+    const sel = document.getElementById("language-selector");
+    const raw =
+      (sel && sel.value) ||
+      localStorage.getItem("lang") ||
+      localStorage.getItem("selectedLang") ||
+      document.documentElement.lang ||
+      "en";
+    const code = String(raw).toLowerCase().trim().split(/[-_]/)[0];
+    return code || "en";
+  }
+
+  function matchTripKey(text) {
+    const s = String(text || "").toLowerCase();
+    if (/semi[-\s]?sub|submarine|glass[-\s]?boat|غواص/.test(s)) return "submarine";
+    if (/orange[-\s]?bay|orange\b|أورانج|اورانج/.test(s)) return "orange-bay";
+    if (/paradise|بارادايس/.test(s)) return "paradise-island";
+    if (/super[-\s]?safari|safari|quad|buggy|spider|desert|سفاري|صحراء|بيتش باجي/.test(s)) return "super-safari";
+    if (/scuba|diving|dive\b|غطس|غوص/.test(s)) return "scuba-diving";
+    if (/luxor|karnak|hatshepsut|memnon|الأقصر|الاقصر/.test(s)) return "luxor";
+    if (/cairo|pyramid|giza|sphinx|grand egyptian museum|القاهرة|القاهره|أهرامات|اهرامات/.test(s)) return "cairo";
+    return null;
+  }
+
+  function detectCardKey(card) {
+    const parts = [];
+    if (card.dataset) {
+      parts.push(card.dataset.tripId || "", card.dataset.slug || "", card.dataset.title || "");
+    }
+    const h = card.querySelector("h2, h3, h4");
+    if (h) parts.push(h.textContent || "");
+    card.querySelectorAll("img").forEach((img) => parts.push(img.getAttribute("src") || "", img.getAttribute("alt") || ""));
+    card.querySelectorAll("button[data-trip-id], a[data-trip-id]").forEach((el) => parts.push(el.getAttribute("data-trip-id") || ""));
+    const direct = matchTripKey(parts.join(" "));
+    if (direct) return direct;
+
+    // fallback: check full card text
+    return matchTripKey(card.textContent || "");
+  }
+
+  function getLocalizedDesc(key, lang) {
+    const entry = TRIP_DESCRIPTIONS[key];
+    if (!entry) return null;
+    return entry[lang] || entry.en || entry.ar;
+  }
+
+  let isSyncing = false;
+
+  function syncTripCardDescriptions() {
+    if (isSyncing) return;
+    isSyncing = true;
+    try {
+      const lang = getActiveLang();
+      const dir = lang === "ar" ? "rtl" : "ltr";
+      const labels = TOGGLE_LABELS[lang] || TOGGLE_LABELS.en;
+      const grid = document.getElementById("trips-grid");
+      if (!grid) return;
+
+      const cards = grid.querySelectorAll(".trip-card-3d, article, :scope > div");
+      const seen = new Set();
+
+      cards.forEach((card) => {
+        if (seen.has(card)) return;
+        const h = card.querySelector("h3, h2");
+        if (!h || card.querySelectorAll("h3").length > 1) return;
+        seen.add(card);
+
+        const key = detectCardKey(card);
+        if (!key) return;
+
+        const descText = getLocalizedDesc(key, lang);
+        if (!descText) return;
+
+        let box = card.querySelector(".trip-custom-desc");
+        if (box && box.dataset.tripKey === key && box.dataset.lang === lang) {
+          return;
+        }
+
+        // إخفاء الوصف النصي القديم فقط (بدون لمس السعر أو المدة أو الأزرار)
+        card.querySelectorAll("p").forEach((p) => {
+          if (p.closest(".trip-custom-desc") || p.closest("a") || p.closest("button")) return;
+          const t = (p.textContent || "").trim();
+          const cls = String(p.className || "");
+          if (/[$€£]|\b(?:EGP|LE|USD|EUR)\b/i.test(t)) return;
+          if (/\b(?:hours?|hrs?|pickup|duration|daily)\b|ساعة|ساعات|مواعيد|يومياً/i.test(t) && t.length < 60) return;
+          if (/line-clamp/i.test(cls) || t.length >= 48) {
+            p.classList.add("legacy-trip-desc-hidden");
+          }
+        });
+
+        if (!box) {
+          box = document.createElement("div");
+          box.className = "trip-custom-desc";
+
+          const pEl = document.createElement("p");
+          pEl.className = "trip-custom-desc-text";
+
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "trip-desc-toggle";
+          btn.addEventListener("click", (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            const expanded = box.classList.toggle("is-expanded");
+            const curLabels = TOGGLE_LABELS[getActiveLang()] || TOGGLE_LABELS.en;
+            btn.textContent = expanded ? curLabels.less : curLabels.more;
+          });
+
+          box.appendChild(pEl);
+          box.appendChild(btn);
+
+          const headingParent = h.closest("div.flex") || h;
+          if (headingParent.parentNode) {
+            headingParent.parentNode.insertBefore(box, headingParent.nextSibling);
+          } else {
+            card.appendChild(box);
+          }
+        }
+
+        box.dataset.tripKey = key;
+        box.dataset.lang = lang;
+        box.setAttribute("dir", dir);
+        const pEl = box.querySelector(".trip-custom-desc-text");
+        const btn = box.querySelector(".trip-desc-toggle");
+        if (pEl) pEl.textContent = descText;
+        if (btn) btn.textContent = box.classList.contains("is-expanded") ? labels.less : labels.more;
+      });
+    } finally {
+      isSyncing = false;
+    }
+  }
+
+  function syncModalDescription() {
+    const titleEl = document.getElementById("modal-trip-title");
+    if (!titleEl) return;
+    const key = matchTripKey(titleEl.textContent || "");
+    const existing = document.getElementById("modal-custom-desc");
+    if (!key) {
+      if (existing) existing.remove();
+      return;
+    }
+    const lang = getActiveLang();
+    const descText = getLocalizedDesc(key, lang);
+    if (!descText) return;
+
+    let box = existing;
+    if (!box) {
+      box = document.createElement("div");
+      box.id = "modal-custom-desc";
+      box.className = "modal-custom-desc";
+      titleEl.parentNode.insertBefore(box, titleEl.nextSibling);
+    }
+    box.setAttribute("dir", lang === "ar" ? "rtl" : "ltr");
+    box.textContent = descText;
+  }
+
+  function syncAll() {
+    syncTripCardDescriptions();
+    syncModalDescription();
+  }
+
+  function boot() {
+    syncAll();
+
+    const grid = document.getElementById("trips-grid");
+    if (grid) {
+      let timer = null;
+      const gridObs = new MutationObserver(() => {
+        if (isSyncing) return;
+        clearTimeout(timer);
+        timer = setTimeout(syncTripCardDescriptions, 40);
+      });
+      gridObs.observe(grid, { childList: true, subtree: true });
+    }
+
+    const modalTitle = document.getElementById("modal-trip-title");
+    if (modalTitle) {
+      const modalObs = new MutationObserver(() => setTimeout(syncModalDescription, 20));
+      modalObs.observe(modalTitle, { childList: true, characterData: true, subtree: true });
+    }
+
+    const langSel = document.getElementById("language-selector");
+    if (langSel) {
+      langSel.addEventListener("change", () => setTimeout(syncAll, 60));
+    }
+
+    const htmlObs = new MutationObserver(() => setTimeout(syncAll, 60));
+    htmlObs.observe(document.documentElement, { attributes: true, attributeFilter: ["lang", "dir"] });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot);
+  } else {
+    boot();
+  }
+})();

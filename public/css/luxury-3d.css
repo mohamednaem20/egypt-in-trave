@@ -870,3 +870,77 @@ body footer .bg-slate-50 {
     border-radius: 0.9rem !important;
   }
 }
+
+/* === RICH TRIP DESCRIPTIONS & MODAL BLURB === */
+.trip-custom-desc {
+  margin-top: 0.55rem;
+  margin-bottom: 0.65rem;
+  padding: 0.6rem 0.72rem;
+  border-radius: 0.65rem;
+  background: rgba(5, 14, 27, 0.52);
+  border: 1px solid rgba(212, 175, 55, 0.22);
+  color: #dbe4f0 !important;
+  font-size: 0.815rem;
+  line-height: 1.62;
+  text-align: start;
+}
+
+.trip-custom-desc-text {
+  margin: 0 !important;
+  color: #dbe4f0 !important;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  transition: all 0.25s ease;
+}
+
+.trip-custom-desc.is-expanded .trip-custom-desc-text {
+  display: block;
+  -webkit-line-clamp: unset;
+  overflow: visible;
+}
+
+.trip-desc-toggle {
+  margin-top: 0.35rem;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #facc15 !important;
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+  letter-spacing: 0.01em;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.trip-desc-toggle:hover {
+  color: #fef08a !important;
+  text-decoration: underline;
+}
+
+.legacy-trip-desc-hidden {
+  display: none !important;
+}
+
+.modal-custom-desc {
+  margin-top: 0.6rem;
+  margin-bottom: 0.85rem;
+  padding: 0.72rem 0.88rem;
+  border-radius: 0.75rem;
+  background: rgba(5, 14, 27, 0.78);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  color: #e2e8f0 !important;
+  font-size: 0.84rem;
+  line-height: 1.65;
+  text-align: start;
+}
+
+@media (max-width: 640px) {
+  .trip-custom-desc {
+    font-size: 0.79rem;
+    padding: 0.55rem 0.65rem;
+  }
+}
