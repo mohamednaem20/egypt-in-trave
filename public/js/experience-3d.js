@@ -927,239 +927,82 @@
   }
 })();
 
-/* === SFE HEADER & HOVER CONTRAST FIX === */
+/* === SFE TITLE BAR & INQUIRY CONTRAST FIX === */
 (function () {
   const PHONE_RE = /201132676651|1132676651/;
   const LABEL_RE = /24\s*\/\s*7|حجز|استعلام|booking|inquir|support|buchung|anfrage|брон|réserv|prenot|reserva|rezerw|rezerv|бронюв|boeking/i;
   const WHATSAPP_ONLY_RE = /^\s*(?:واتساب|واتس|whatsapp)\s*$/i;
-  let isPatching = false;
-
-  function parseRgb(str) {
-    const m = String(str || "").match(/rgba?\(\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)(?:\s*,\s*([\d.]+))?\s*\)/i);
-    if (!m) return null;
-    return { r: parseFloat(m[1]), g: parseFloat(m[2]), b: parseFloat(m[3]), a: m[4] === undefined ? 1 : parseFloat(m[4]) };
-  }
-
-  function luminance(c) {
-    return (0.299 * c.r + 0.587 * c.g + 0.114 * c.b) / 255;
-  }
-
-  function getEffectiveBg(el) {
-    let cur = el;
-    while (cur && cur.nodeType === 1) {
-      const c = parseRgb(getComputedStyle(cur).backgroundColor);
-      if (c && c.a > 0.25) return c;
-      cur = cur.parentElement;
-    }
-    return { r: 6, g: 9, b: 17, a: 1 };
-  }
-
-  function isGreenBg(c) {
-    return c && c.g > 110 && c.g > c.r + 30 && c.g > c.b + 15;
-  }
 
   function isHeaderRoot(el) {
     return !el || el.tagName === "HEADER" || el.tagName === "NAV" || el.tagName === "BODY" || el.tagName === "HTML";
   }
 
-  function containsProtectedHeaderItem(el) {
+  function containsProtected(el) {
     if (!el) return true;
     if (el.querySelector && el.querySelector("#language-selector, select")) return true;
-    const txt = (el.textContent || "");
+    const txt = el.textContent || "";
     if (/in[\s\-–—]*travel|sun\s*fun\s*egypt/i.test(txt)) return true;
     if (WHATSAPP_ONLY_RE.test(txt)) return true;
     return false;
   }
 
-  function wrapMatchingTextNodes(container) {
-    const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
-    const toWrap = [];
-    let node;
-    while ((node = walker.nextNode())) {
-      const txt = node.nodeValue || "";
-      if (!txt.trim()) continue;
-      const p = node.parentElement;
-      if (!p || p.classList.contains("sfe-inquiry-label") || p.classList.contains("sfe-inquiry-phone") || p.closest(".sfe-inquiry-icon")) {
-        continue;
-      }
-      if (PHONE_RE.test(txt) && !LABEL_RE.test(txt)) {
-        toWrap.push({ node, cls: "sfe-inquiry-phone" });
-      } else if (LABEL_RE.test(txt) && !PHONE_RE.test(txt)) {
-        toWrap.push({ node, cls: "sfe-inquiry-label" });
-      }
-    }
-    toWrap.forEach(({ node, cls }) => {
-      if (!node.parentNode) return;
-      const span = document.createElement("span");
-      span.className = cls;
-      node.parentNode.replaceChild(span, node);
-      span.appendChild(node);
-    });
-  }
-
   function patchHeaderInquiryPill() {
-    const headers = document.querySelectorAll("header, nav");
-    headers.forEach((hdr) => {
+    document.querySelectorAll("header, nav").forEach((hdr) => {
       const candidates = Array.from(hdr.querySelectorAll("*")).filter((el) => {
         if (el.tagName === "SCRIPT" || el.tagName === "STYLE" || el.tagName === "OPTION") return false;
         const txt = (el.textContent || "").trim();
-        if (!txt || txt.length > 95) return false;
-        if (WHATSAPP_ONLY_RE.test(txt)) return false;
+        if (!txt || txt.length > 95 || WHATSAPP_ONLY_RE.test(txt)) return false;
         return PHONE_RE.test(txt) || (LABEL_RE.test(txt) && /24\s*\/\s*7|حجز|استعلام/i.test(txt));
       });
-
       if (!candidates.length) return;
 
-      // اختيار أصغر عنصر يحوي الرقم أولاً
-      const phoneEl = candidates
-        .filter((el) => PHONE_RE.test(el.textContent || ""))
-        .sort((a, b) => a.textContent.length - b.textContent.length)[0] || candidates[0];
+      const phoneEl =
+        candidates
+          .filter((el) => PHONE_RE.test(el.textContent || ""))
+          .sort((a, b) => a.textContent.length - b.textContent.length)[0] || candidates[0];
 
-      // الصعود لأعلى حاوية للكبسولة نفسها دون لمس اللوجو أو زر الواتساب أو قائمة اللغة
       let pill = phoneEl;
       for (let i = 0; i < 4; i++) {
         const parent = pill.parentElement;
         if (!parent || isHeaderRoot(parent)) break;
         const pTxt = (parent.textContent || "").trim();
-        if (pTxt.length > 95 || containsProtectedHeaderItem(parent)) break;
-        const cls = String(parent.className || "");
-        const hasSiblingWhatsApp = Array.from(parent.children).some((ch) =>
+        if (pTxt.length > 95 || containsProtected(parent)) break;
+        const hasWaSibling = Array.from(parent.children).some((ch) =>
           WHATSAPP_ONLY_RE.test(ch.textContent || "")
         );
-        if (hasSiblingWhatsApp) break;
-        const pBg = parseRgb(getComputedStyle(parent).backgroundColor);
-        const looksLikePill =
-          (pBg && pBg.a > 0.25) ||
-          /rounded|border|bg-|flex|inline-flex|px-|gap-/.test(cls) ||
-          parent.tagName === "A" ||
-          parent.tagName === "BUTTON";
-        if (looksLikePill) {
-          pill = parent;
-        } else {
-          break;
-        }
+        if (hasWaSibling) break;
+        pill = parent;
       }
 
       if (pill && !isHeaderRoot(pill)) {
         pill.classList.add("sfe-inquiry-pill");
         pill.querySelectorAll("div, span, a").forEach((ch) => {
-          const hasIconOnly =
-            (ch.querySelector("svg, i") && !(ch.textContent || "").trim()) ||
-            (ch.children.length === 1 && /SVG|I/.test(ch.children[0].tagName) && !(ch.textContent || "").trim());
-          if (hasIconOnly) {
+          const iconOnly = ch.querySelector("svg, i") && !(ch.textContent || "").trim();
+          if (iconOnly) {
             ch.classList.add("sfe-inquiry-icon");
             return;
           }
           const t = (ch.textContent || "").trim();
           if (t && PHONE_RE.test(t) && !LABEL_RE.test(t)) {
             ch.classList.add("sfe-inquiry-phone");
-            ch.classList.remove("sfe-inquiry-label");
           } else if (t && LABEL_RE.test(t) && !PHONE_RE.test(t)) {
             ch.classList.add("sfe-inquiry-label");
-            ch.classList.remove("sfe-inquiry-phone");
-          } else if (t && ch.querySelector("svg, i") == null) {
+          } else if (t && !ch.querySelector("svg, i")) {
             ch.classList.add("sfe-inquiry-inner-clear");
           }
         });
-
-        wrapMatchingTextNodes(pill);
-
-        // دعم حالة وجود أيقونة السماعة مباشرة كـ svg/i بدون div حاوي
         pill.querySelectorAll("svg, i").forEach((ico) => {
-          if (!ico.closest(".sfe-inquiry-icon")) {
-            ico.classList.add("sfe-inquiry-icon");
-          }
+          if (!ico.closest(".sfe-inquiry-icon")) ico.classList.add("sfe-inquiry-icon");
         });
       }
     });
   }
 
-  function applyElementContrast(el, isCardTitle) {
-    if (!el || el.nodeType !== 1) return;
-    if (el.closest(".trip-custom-desc") || el.closest(".sfe-inquiry-pill")) return;
-    const bg = getEffectiveBg(el);
-    if (isGreenBg(bg)) return;
-    const lum = luminance(bg);
-    if (lum > 0.42) {
-      el.classList.add("sfe-on-bright");
-      el.classList.remove("sfe-on-dark-title");
-    } else if (isCardTitle) {
-      el.classList.add("sfe-on-dark-title");
-      el.classList.remove("sfe-on-bright");
-    } else {
-      el.classList.remove("sfe-on-bright");
-    }
-  }
-
-  function patchCardsAndControls() {
-    const grid = document.getElementById("trips-grid");
-    if (grid) {
-      grid.querySelectorAll("h2, h3, h4").forEach((h) => {
-        applyElementContrast(h, true);
-        if (!h.dataset.sfeBound) {
-          h.dataset.sfeBound = "1";
-          const card = h.closest(".trip-card-3d, article") || h.closest("#trips-grid > div") || h;
-          const recheck = () => {
-            applyElementContrast(h, true);
-            setTimeout(() => applyElementContrast(h, true), 35);
-          };
-          card.addEventListener("mouseenter", recheck);
-          card.addEventListener("mouseleave", recheck);
-        }
-      });
-    }
-
-    document.querySelectorAll("button, a").forEach((btn) => {
-      if (btn.closest(".trip-custom-desc") || btn.closest(".sfe-inquiry-pill")) return;
-      if (WHATSAPP_ONLY_RE.test(btn.textContent || "")) return;
-      const bg = getEffectiveBg(btn);
-      if (isGreenBg(bg)) return;
-      if (luminance(bg) > 0.42) {
-        btn.classList.add("sfe-on-bright");
-      } else {
-        btn.classList.remove("sfe-on-bright");
-      }
-      if (!btn.dataset.sfeBtnBound) {
-        btn.dataset.sfeBtnBound = "1";
-        const recheck = () => setTimeout(() => applyElementContrast(btn, false), 20);
-        btn.addEventListener("mouseenter", recheck);
-        btn.addEventListener("mouseleave", recheck);
-        btn.addEventListener("click", recheck);
-      }
-    });
-  }
-
-  function runAll() {
-    if (isPatching) return;
-    isPatching = true;
-    try {
-      patchHeaderInquiryPill();
-      patchCardsAndControls();
-    } finally {
-      isPatching = false;
-    }
-  }
-
   function boot() {
-    runAll();
-    setTimeout(runAll, 250);
-    setTimeout(runAll, 900);
-
-    const grid = document.getElementById("trips-grid");
-    if (grid) {
-      let t = null;
-      const obs = new MutationObserver(() => {
-        if (isPatching) return;
-        clearTimeout(t);
-        t = setTimeout(runAll, 60);
-      });
-      obs.observe(grid, { childList: true, subtree: true });
-    }
-
+    patchHeaderInquiryPill();
+    setTimeout(patchHeaderInquiryPill, 300);
     const langSel = document.getElementById("language-selector");
-    if (langSel) {
-      langSel.addEventListener("change", () => setTimeout(runAll, 120));
-    }
+    if (langSel) langSel.addEventListener("change", () => setTimeout(patchHeaderInquiryPill, 120));
   }
 
   if (document.readyState === "loading") {
