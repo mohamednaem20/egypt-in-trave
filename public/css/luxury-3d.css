@@ -1,4 +1,4 @@
-/* === EGYPT IN-TRAVEL — UNIFIED 3D CREATIVE STUDIO DESIGN SYSTEM === */
+/* === SUN FUN EGYPT — UNIFIED 3D CREATIVE STUDIO DESIGN SYSTEM === */
 :root {
   --navy-950: #050e1b;
   --navy-900: #08182e;
@@ -946,7 +946,7 @@ body footer .bg-slate-50 {
 }
 
 /* === SFE TITLE BAR & INQUIRY CONTRAST FIX === */
-/* 1) تثبيت عناوين كروت الرحلات: كلام أسود واضح فوق خلفية صفراء ثابتة في كل الحالات (عادي و hover) */
+/* 1) كل عناوين كروت الرحلات: كلام أسود صريح فوق شريط أصفر ثابت (عادي و hover) */
 #trips-grid h2,
 #trips-grid h3,
 #trips-grid h4,
@@ -1012,8 +1012,8 @@ button[class*="bg-amber-"],
 button[class*="bg-amber-"]:hover,
 button[class*="bg-yellow-"],
 button[class*="bg-yellow-"]:hover,
-button[class*="hover\:bg-amber-"]:hover,
-button[class*="hover\:bg-yellow-"]:hover,
+button[class*="hover:bg-amber-"]:hover,
+button[class*="hover:bg-yellow-"]:hover,
 button[aria-pressed="true"][class*="bg-amber-"],
 button[aria-pressed="true"][class*="bg-yellow-"],
 a[class*="bg-amber-"],
@@ -1024,25 +1024,28 @@ a[class*="bg-yellow-"]:hover {
   -webkit-text-fill-color: #000000 !important;
 }
 
-/* 3) كبسولة الحجز والاستعلام 24/7 في الهيدر فقط (بدون المساس بزر واتساب الأخضر) */
+/* 3) كبسولة 24/7 Reservations في الهيدر فقط (بدون المساس بزر واتساب الأخضر) */
+header .sfe-inquiry-pill,
+nav .sfe-inquiry-pill,
 .sfe-inquiry-pill,
+header .sfe-inquiry-pill:hover,
+nav .sfe-inquiry-pill:hover,
 .sfe-inquiry-pill:hover,
 .sfe-inquiry-pill:focus,
 .sfe-inquiry-pill:active {
   background: #060911 !important;
   background-color: #060911 !important;
   background-image: none !important;
-  border: 1px solid rgba(251, 191, 36, 0.55) !important;
+  border: 1px solid rgba(251, 191, 36, 0.6) !important;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.55) !important;
   color: #fbbf24 !important;
   opacity: 1 !important;
   visibility: visible !important;
 }
 
-.sfe-inquiry-pill > div:not(.sfe-inquiry-icon),
-.sfe-inquiry-pill > span:not(.sfe-inquiry-icon),
-.sfe-inquiry-pill > a:not(.sfe-inquiry-icon),
-.sfe-inquiry-pill .sfe-inquiry-inner-clear {
+header .sfe-inquiry-pill .sfe-inquiry-inner-clear,
+nav .sfe-inquiry-pill .sfe-inquiry-inner-clear,
+.sfe-inquiry-pill > div:not(.sfe-inquiry-icon) {
   background: transparent !important;
   background-color: transparent !important;
   background-image: none !important;
@@ -1050,28 +1053,37 @@ a[class*="bg-yellow-"]:hover {
   box-shadow: none !important;
 }
 
+header [data-i18n="hotlineLabel"],
+nav [data-i18n="hotlineLabel"],
 .sfe-inquiry-pill .sfe-inquiry-label,
 .sfe-inquiry-pill:hover .sfe-inquiry-label,
-.sfe-inquiry-label,
 .sfe-inquiry-label * {
   color: #fbbf24 !important;
   -webkit-text-fill-color: #fbbf24 !important;
+  background: transparent !important;
+  text-shadow: none !important;
   opacity: 1 !important;
   visibility: visible !important;
-  text-shadow: none !important;
-  background: transparent !important;
 }
 
+header a.live-phone-link,
+nav a.live-phone-link,
+header .sfe-inquiry-pill a.live-phone-link,
+nav .sfe-inquiry-pill a.live-phone-link,
 .sfe-inquiry-pill .sfe-inquiry-phone,
 .sfe-inquiry-pill:hover .sfe-inquiry-phone,
-.sfe-inquiry-phone,
 .sfe-inquiry-phone * {
   color: #ffffff !important;
   -webkit-text-fill-color: #ffffff !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  text-shadow: none !important;
   opacity: 1 !important;
   visibility: visible !important;
-  text-shadow: none !important;
-  background: transparent !important;
   direction: ltr !important;
   unicode-bidi: embed !important;
 }
@@ -1081,16 +1093,19 @@ a[class*="bg-yellow-"]:hover {
 .sfe-inquiry-icon {
   background: #0c1322 !important;
   background-color: #0c1322 !important;
-  border: 1px solid rgba(251, 191, 36, 0.6) !important;
+  background-image: none !important;
+  border: 1px solid rgba(251, 191, 36, 0.65) !important;
   color: #fbbf24 !important;
   opacity: 1 !important;
   visibility: visible !important;
+  box-shadow: none !important;
 }
 
 .sfe-inquiry-icon i,
 .sfe-inquiry-icon svg {
   color: #fbbf24 !important;
   opacity: 1 !important;
+  visibility: visible !important;
 }
 
 .sfe-inquiry-icon svg:not([fill="none"]) {
@@ -1100,6 +1115,11 @@ a[class*="bg-yellow-"]:hover {
 .sfe-inquiry-icon svg[fill="none"],
 .sfe-inquiry-icon svg[fill="none"] * {
   fill: none !important;
+  stroke: #fbbf24 !important;
+}
+
+.sfe-inquiry-icon svg path[stroke]:not([stroke="none"]),
+.sfe-inquiry-icon svg circle[stroke]:not([stroke="none"]) {
   stroke: #fbbf24 !important;
 }
 

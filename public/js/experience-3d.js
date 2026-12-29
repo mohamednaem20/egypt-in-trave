@@ -929,78 +929,53 @@
 
 /* === SFE TITLE BAR & INQUIRY CONTRAST FIX === */
 (function () {
-  const PHONE_RE = /201132676651|1132676651/;
-  const LABEL_RE = /24\s*\/\s*7|حجز|استعلام|booking|inquir|support|buchung|anfrage|брон|réserv|prenot|reserva|rezerw|rezerv|бронюв|boeking/i;
-  const WHATSAPP_ONLY_RE = /^\s*(?:واتساب|واتس|whatsapp)\s*$/i;
-
-  function isHeaderRoot(el) {
-    return !el || el.tagName === "HEADER" || el.tagName === "NAV" || el.tagName === "BODY" || el.tagName === "HTML";
-  }
-
-  function containsProtected(el) {
-    if (!el) return true;
-    if (el.querySelector && el.querySelector("#language-selector, select")) return true;
-    const txt = el.textContent || "";
-    if (/in[\s\-–—]*travel|sun\s*fun\s*egypt/i.test(txt)) return true;
-    if (WHATSAPP_ONLY_RE.test(txt)) return true;
-    return false;
-  }
-
   function patchHeaderInquiryPill() {
-    document.querySelectorAll("header, nav").forEach((hdr) => {
-      const candidates = Array.from(hdr.querySelectorAll("*")).filter((el) => {
-        if (el.tagName === "SCRIPT" || el.tagName === "STYLE" || el.tagName === "OPTION") return false;
-        const txt = (el.textContent || "").trim();
-        if (!txt || txt.length > 95 || WHATSAPP_ONLY_RE.test(txt)) return false;
-        return PHONE_RE.test(txt) || (LABEL_RE.test(txt) && /24\s*\/\s*7|حجز|استعلام/i.test(txt));
-      });
-      if (!candidates.length) return;
+    document
+      .querySelectorAll('header [data-i18n="hotlineLabel"], nav [data-i18n="hotlineLabel"]')
+      .forEach((lbl) => {
+        lbl.classList.add("sfe-inquiry-label");
+        const textWrap = lbl.parentElement;
+        if (!textWrap) return;
+        textWrap.classList.add("sfe-inquiry-inner-clear");
 
-      const phoneEl =
-        candidates
-          .filter((el) => PHONE_RE.test(el.textContent || ""))
-          .sort((a, b) => a.textContent.length - b.textContent.length)[0] || candidates[0];
+        const phoneLink = textWrap.querySelector("a.live-phone-link, a[href^='tel:']");
+        if (phoneLink) phoneLink.classList.add("sfe-inquiry-phone");
 
-      let pill = phoneEl;
-      for (let i = 0; i < 4; i++) {
-        const parent = pill.parentElement;
-        if (!parent || isHeaderRoot(parent)) break;
-        const pTxt = (parent.textContent || "").trim();
-        if (pTxt.length > 95 || containsProtected(parent)) break;
-        const hasWaSibling = Array.from(parent.children).some((ch) =>
-          WHATSAPP_ONLY_RE.test(ch.textContent || "")
-        );
-        if (hasWaSibling) break;
-        pill = parent;
-      }
+        let pill = textWrap;
+        for (let i = 0; i < 3; i++) {
+          const parent = pill.parentElement;
+          if (!parent || parent.tagName === "HEADER" || parent.tagName === "NAV" || parent.tagName === "BODY") break;
+          if (parent.querySelector("#language-selector, select")) break;
+          const txt = parent.textContent || "";
+          if (/sun\s*fun\s*egypt|in[\s\-–—]*travel|whatsapp|واتساب/i.test(txt)) break;
+          if (txt.trim().length > 90) break;
+          pill = parent;
+          if (parent.querySelector("svg, i")) break;
+        }
 
-      if (pill && !isHeaderRoot(pill)) {
         pill.classList.add("sfe-inquiry-pill");
-        pill.querySelectorAll("div, span, a").forEach((ch) => {
-          const iconOnly = ch.querySelector("svg, i") && !(ch.textContent || "").trim();
+        pill.querySelectorAll("div, span").forEach((el) => {
+          if (el.classList.contains("sfe-inquiry-label") || el.classList.contains("sfe-inquiry-phone")) return;
+          const iconOnly = el.querySelector("svg, i") && !(el.textContent || "").trim();
           if (iconOnly) {
-            ch.classList.add("sfe-inquiry-icon");
-            return;
-          }
-          const t = (ch.textContent || "").trim();
-          if (t && PHONE_RE.test(t) && !LABEL_RE.test(t)) {
-            ch.classList.add("sfe-inquiry-phone");
-          } else if (t && LABEL_RE.test(t) && !PHONE_RE.test(t)) {
-            ch.classList.add("sfe-inquiry-label");
-          } else if (t && !ch.querySelector("svg, i")) {
-            ch.classList.add("sfe-inquiry-inner-clear");
+            el.classList.add("sfe-inquiry-icon");
+          } else if (!el.closest(".sfe-inquiry-icon")) {
+            el.classList.add("sfe-inquiry-inner-clear");
           }
         });
         pill.querySelectorAll("svg, i").forEach((ico) => {
           if (!ico.closest(".sfe-inquiry-icon")) ico.classList.add("sfe-inquiry-icon");
         });
-      }
+      });
+
+    document.querySelectorAll("header a.live-phone-link, nav a.live-phone-link").forEach((a) => {
+      a.classList.add("sfe-inquiry-phone");
     });
   }
 
   function boot() {
     patchHeaderInquiryPill();
-    setTimeout(patchHeaderInquiryPill, 300);
+    setTimeout(patchHeaderInquiryPill, 250);
     const langSel = document.getElementById("language-selector");
     if (langSel) langSel.addEventListener("change", () => setTimeout(patchHeaderInquiryPill, 120));
   }
