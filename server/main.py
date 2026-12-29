@@ -24,7 +24,7 @@ PUBLIC_DIR.mkdir(parents=True, exist_ok=True)
 ADMIN_PASSWORD = os.getenv("ADMIN_PASSWORD", "Egypt2026@Admin")
 ACTIVE_TOKENS = set()
 
-app = FastAPI(title="Egypt in-Travel API", version="1.0.0")
+app = FastAPI(title="Sun Fun Egypt API", version="1.0.0")
 
 app.add_middleware(
     CORSMiddleware,
