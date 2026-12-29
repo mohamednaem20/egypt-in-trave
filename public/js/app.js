@@ -359,7 +359,7 @@ let modalImgIdx = 0;
 const cardSlideState = {};
 
 function getMissingPhotoSvg(label, pathHint) {
-    const safeLabel = (label || "Egypt in-Travel").replace(/[<>&'"]/g, "");
+    const safeLabel = (label || "Sun Fun Egypt").replace(/[<>&'"]/g, "");
     const safePath = (pathHint || "").replace(/[<>&'"]/g, "");
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
         <defs>
@@ -387,7 +387,7 @@ function cleanPhoneForWa(phoneStr) {
 function applyOwnerPhoneToDOM() {
     const waDigits = cleanPhoneForWa(ownerPhone);
     const telHref = "tel:" + ownerPhone.replace(/\s+/g, "");
-    const defaultWaMsg = encodeURIComponent("Hello Egypt in-Travel! I would like to inquire about excursions.");
+    const defaultWaMsg = encodeURIComponent("Hello Sun Fun Egypt! I would like to inquire about excursions.");
     const waHref = `https://wa.me/${waDigits}?text=${defaultWaMsg}`;
 
     const inputEl = document.getElementById("owner-phone-input");
@@ -747,7 +747,7 @@ async function submitBooking(e) {
     }
 
     const waDigits = cleanPhoneForWa(ownerPhone);
-    let message = `Booking - Egypt in-Travel\n`;
+    let message = `Booking - Sun Fun Egypt\n`;
     message += `Excursion: ${tripEnName}\n`;
     if (optionVal) message += `Option: ${optionVal}\n`;
     message += `Name: ${name}\n`;
